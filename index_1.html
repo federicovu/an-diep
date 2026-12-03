@@ -1,0 +1,1619 @@
+<title>An Diệp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Nunito:wght@500;600;700;800&family=Prata&display=swap">
+<style>
+/* Layout: cột ứng dụng điện thoại; lớp "giao diện mềm" ở cuối khối style bo góc thẻ, nút, chat và thêm màu nhấn */
+:root{
+  --paper:#EDEFE7; --surface:#FAFBF6; --sunk:#E0E4D9; --rule:#C3C9BB; --ink:#131A15; --muted:#566055;
+  --bodhi:#1D4F33; --on-bodhi:#F3F6EE; --bodhi-text:#1D4F33; --bodhi-soft:#D7E4D3;
+  --saffron:#DE9C17; --saffron-soft:#F4E3B8; --on-saffron:#131A15;
+  --warn:#A13A1D; --warn-soft:#F3DCD2;
+  --kraft:#C8A473; --kraft-ink:#2C1F10; --kraft-dark:#A98557;
+  --bin-food:#3C7A35; --bin-recycle:#2C6A99; --bin-other:#6A706B; --bin-haz:#B4471F;
+  --f-display:"Prata", Georgia, "Times New Roman", serif;
+  --f-body:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-cond:"Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1310; --surface:#151C17; --sunk:#1B241E; --rule:#2D3A31; --ink:#E6EBE3; --muted:#9AA797;
+    --bodhi:#24603F; --on-bodhi:#F1F5EE; --bodhi-text:#8FCBA2; --bodhi-soft:#1A2E22;
+    --saffron:#E4AA35; --saffron-soft:#3A2C12; --on-saffron:#131A15;
+    --warn:#F09A7E; --warn-soft:#3A1E16;
+    --kraft:#9C7C52; --kraft-ink:#1C140A; --kraft-dark:#7D6140;
+    --bin-food:#84C47E; --bin-recycle:#7FB2DD; --bin-other:#A7ADA9; --bin-haz:#F08E68;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1310; --surface:#151C17; --sunk:#1B241E; --rule:#2D3A31; --ink:#E6EBE3; --muted:#9AA797;
+  --bodhi:#24603F; --on-bodhi:#F1F5EE; --bodhi-text:#8FCBA2; --bodhi-soft:#1A2E22;
+  --saffron:#E4AA35; --saffron-soft:#3A2C12; --on-saffron:#131A15;
+  --warn:#F09A7E; --warn-soft:#3A1E16;
+  --kraft:#9C7C52; --kraft-ink:#1C140A; --kraft-dark:#7D6140;
+  --bin-food:#84C47E; --bin-recycle:#7FB2DD; --bin-other:#A7ADA9; --bin-haz:#F08E68;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+html{height:100%}
+body{height:100%;margin:0;background:var(--sunk);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+input,select{-webkit-appearance:none;appearance:none}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+p{margin:0}
+h2,h3{margin:0;font-weight:400}
+.g{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+.app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0;background:var(--paper)}
+@media (min-width:520px){ .app{border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)} }
+
+/* Chữ */
+.h{font-family:var(--f-display);font-size:21px;line-height:1.25;text-wrap:balance}
+.lab{font-family:var(--f-cond);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-family:var(--f-cond);font-weight:700;font-variant-numeric:tabular-nums}
+.abc{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.abc li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;padding-block:8px;border-top:1px solid var(--rule)}
+.abc li > b:first-child{font-family:var(--f-cond);font-weight:700;color:var(--bodhi-text)}
+
+/* Nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;font-weight:600;font-size:14px;text-align:center;border:1.5px solid var(--ink)}
+.btn:active{transform:translate(1px,1px)}
+.btn-pri{background:var(--bodhi);color:var(--on-bodhi);border-color:var(--bodhi)}
+.btn-acc{background:var(--saffron);color:var(--on-saffron);border-color:var(--saffron)}
+.btn-out{background:var(--surface);color:var(--ink)}
+.btn-ghost-light{background:transparent;color:var(--on-bodhi);border-color:var(--on-bodhi)}
+.btn:disabled{opacity:.5;cursor:default}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.row2 .btn{flex:1}
+.linkbtn{font-family:var(--f-cond);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--bodhi-text);text-decoration:underline;text-underline-offset:3px}
+
+/* Thanh trên */
+.topbar{background:var(--bodhi);color:var(--on-bodhi);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{width:24px;height:34px;flex:none;color:var(--on-bodhi)}
+.brand-name{font-family:var(--f-display);font-size:23px;line-height:1.1}
+.brand-sub{font-family:var(--f-cond);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.78}
+.avatar{width:40px;height:40px;border:1.5px solid var(--on-bodhi);color:var(--on-bodhi);font-family:var(--f-cond);font-weight:700;font-size:19px;display:grid;place-items:center;flex:none;text-align:center}
+
+/* Khung nội dung */
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
+.sec{padding-top:22px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:10px;margin-bottom:12px}
+.foot{font-size:12px;color:var(--muted);padding-top:22px}
+
+/* Dải quét QR */
+.strip{display:flex;align-items:center;gap:12px;width:100%;background:var(--saffron-soft);border-bottom:1.5px solid var(--ink);padding-block:10px}
+.strip svg{width:28px;height:28px;flex:none}
+.strip b{display:block;font-size:13.5px;font-weight:600}
+.strip span{font-size:12px;color:var(--muted)}
+.strip .go{margin-left:auto;font-family:var(--f-cond);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+
+/* Khối hôm nay */
+.today{background:var(--bodhi);color:var(--on-bodhi);padding-block:18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:start}
+.today .lab{color:inherit;opacity:.72}
+.today .big{font-family:var(--f-cond);font-weight:700;font-size:68px;line-height:.86;font-variant-numeric:tabular-nums;margin-top:4px}
+.today .big small{font-size:30px;opacity:.65}
+.today .nx{min-width:0;padding-top:2px}
+.today .nx .t{font-size:17px;font-weight:600;line-height:1.3;margin-top:2px}
+.today .nx p{font-size:13px;opacity:.86;margin-top:4px}
+.cells{grid-column:1/-1;display:flex;gap:6px;margin-top:12px}
+.cells i{width:34px;height:12px;border:1.5px solid var(--on-bodhi)}
+.cells i.on{background:var(--saffron);border-color:var(--saffron)}
+.today .actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.today .actions .btn{flex:1}
+
+/* Danh sách câu hỏi */
+.qlist{border-top:1.5px solid var(--ink)}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding-block:12px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.qrow::after{content:"";flex:none;width:9px;height:9px;border-top:2px solid var(--bodhi-text);border-right:2px solid var(--bodhi-text);transform:rotate(45deg);margin-right:3px}
+.qrow:active{background:var(--bodhi-soft)}
+
+/* Lưới kẻ khung */
+.grid2,.grid4{display:grid;border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink)}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid2 > *,.grid4 > *{border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--surface);min-width:0}
+.tool{display:flex;flex-direction:column;gap:6px;padding:14px;text-align:left}
+.tool:active{background:var(--bodhi-soft)}
+.tool svg{width:26px;height:26px;color:var(--bodhi-text)}
+.tool b{font-size:14.5px;line-height:1.3;font-weight:600}
+.tool span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.spec{padding:10px 8px}
+.spec b{display:block;font-family:var(--f-cond);font-weight:700;font-size:27px;line-height:1.05;font-variant-numeric:tabular-nums}
+.spec span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
+.dl > div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px solid var(--rule);font-size:14px}
+.dl > div:first-child{border-top:1.5px solid var(--ink)}
+.dl .k{font-family:var(--f-cond);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:1px}
+
+/* Nhãn hộp có mã QR */
+.label{position:relative;overflow:hidden;background:var(--kraft);color:var(--kraft-ink);border:2px solid var(--kraft-ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:16px;align-items:end}
+.label .txt{position:relative;z-index:1;min-width:0}
+.label .lab{color:inherit;opacity:.8}
+.label .bn{font-family:var(--f-display);font-size:31px;line-height:1.05;margin-top:6px}
+.label .bs{font-size:12.5px;margin-top:6px}
+.label .lot{display:inline-block;margin-top:10px;border:1.5px solid var(--kraft-ink);padding:2px 8px;font-family:var(--f-cond);font-weight:700;font-size:13px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.label .wm{position:absolute;right:118px;bottom:-62px;width:120px;height:168px;color:var(--kraft-dark);opacity:.55;pointer-events:none}
+.qrbox{background:#FFFFFF;padding:6px;width:118px;position:relative;z-index:1;border:1.5px solid var(--kraft-ink)}
+.qrbox svg{display:block;width:100%;height:auto}
+.qrcap{font-family:var(--f-cond);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:#131A15;margin-top:3px}
+
+/* Thanh tab */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:2px solid var(--ink)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding-block:8px 7px;font-family:var(--f-cond);font-weight:600;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);min-width:0;white-space:nowrap}
+.tab svg{width:22px;height:22px}
+.tab[aria-current="page"]{background:var(--bodhi);color:var(--on-bodhi)}
+
+/* Trò chuyện */
+.chat-head{display:flex;align-items:center;gap:12px;padding-block:10px;border-bottom:2px solid var(--ink);background:var(--surface)}
+.bot-av{width:42px;height:42px;background:var(--bodhi);display:grid;place-items:center;flex:none}
+.bot-av svg{width:19px;height:27px;color:var(--on-bodhi)}
+.who{flex:1;min-width:0}
+.who b{display:block;font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.15}
+.status{font-family:var(--f-cond);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1.5px solid var(--muted);color:var(--muted);white-space:nowrap}
+.status[data-mode="online"]{border-color:var(--bodhi-text);color:var(--bodhi-text)}
+.msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-block:14px}
+.msg{max-width:86%;padding:10px 13px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:var(--surface);border:1.5px solid var(--ink)}
+.msg.user{align-self:flex-end;background:var(--bodhi);color:var(--on-bodhi)}
+.msg .note{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);white-space:normal}
+.dots{display:inline-flex;gap:5px;padding:5px 0}
+.dots i{width:7px;height:7px;background:var(--muted);animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.prompts{display:flex;gap:6px;overflow-x:auto;padding-block:8px 2px;scrollbar-width:none}
+.prompts::-webkit-scrollbar{display:none}
+.prompt{flex:none;border:1.5px solid var(--ink);background:var(--surface);padding:7px 11px;font-size:13px;white-space:nowrap}
+.composer{display:flex;padding-block:8px 4px}
+.composer input{flex:1;min-width:0;border:1.5px solid var(--ink);border-right:0;background:var(--surface);padding:11px 12px}
+.disclaim{font-size:11px;color:var(--muted);text-align:center;padding-bottom:8px}
+
+/* Lịch */
+.datehead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.count{font-family:var(--f-cond);font-weight:700;font-size:18px;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.notes{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.note-line{font-size:13px;background:var(--saffron-soft);border:1.5px solid var(--saffron);padding:8px 10px}
+.timeline{border-top:1.5px solid var(--ink);margin-top:12px}
+.slot{display:grid;grid-template-columns:58px minmax(0,1fr) 40px;gap:12px;align-items:start;padding-block:12px;border-bottom:1px solid var(--rule)}
+.slot .time{font-family:var(--f-cond);font-weight:700;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}
+.slot.done .time{color:var(--bodhi-text)}
+.slot .body b{display:block;font-size:14.5px;font-weight:600}
+.slot .body p{font-size:13px;color:var(--muted)}
+.check{width:40px;height:40px;border:1.5px solid var(--ink);background:var(--surface);display:grid;place-items:center}
+.check svg{width:20px;height:20px;opacity:0}
+.check[aria-pressed="true"]{background:var(--bodhi);border-color:var(--bodhi);color:var(--on-bodhi)}
+.check[aria-pressed="true"] svg{opacity:1}
+.locked{background:var(--warn-soft);border:1.5px solid var(--warn);padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.locked b{color:var(--warn)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--f-cond);font-weight:600;font-size:13px;color:var(--muted)}
+.day .cups{display:flex;flex-direction:column-reverse;gap:3px}
+.day .cups i{width:22px;height:12px;background:var(--sunk);border:1px solid var(--rule)}
+.day .cups i.on{background:var(--bodhi-text);border-color:var(--bodhi-text)}
+.day.today-col{color:var(--ink)}
+.bar{height:10px;background:var(--sunk);border:1px solid var(--rule);margin-top:8px}
+.bar i{display:block;height:100%;background:var(--saffron)}
+.boxrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stat{font-family:var(--f-cond);font-weight:700;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+
+/* Xanh */
+.total{font-family:var(--f-cond);font-weight:700;font-size:62px;line-height:.9;font-variant-numeric:tabular-nums}
+.total small{font-size:18px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.stack{display:flex;flex-direction:column;gap:14px}
+.ctrl{display:flex;flex-direction:column;gap:6px}
+.ctrl .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600}
+.ctrl output{font-family:var(--f-cond);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--ink);background:var(--surface);padding:7px 11px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--bodhi);border-color:var(--bodhi);color:var(--on-bodhi)}
+input[type=range]{width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-9px;background:var(--bodhi);border:2px solid var(--ink)}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:0;background:var(--bodhi);border:2px solid var(--ink)}
+.stages{display:flex;flex-direction:column;gap:12px;border-top:1.5px solid var(--ink);padding-top:12px}
+.stage .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;align-items:baseline}
+.stage .row b{font-family:var(--f-cond);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage .track{height:10px;background:var(--sunk);margin-top:5px}
+.stage .track i{display:block;height:100%;min-width:2px;background:var(--bodhi-text);transition:width .35s ease}
+.stage.hot .track i{background:var(--saffron)}
+.hotlbl{font-family:var(--f-cond);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--saffron);color:var(--on-saffron);padding:1px 6px;margin-left:6px;white-space:nowrap}
+.advice{border:1.5px solid var(--bodhi-text);background:var(--bodhi-soft);padding:12px;display:flex;flex-direction:column;gap:8px}
+.advice ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+details{font-size:13px;border-top:1px solid var(--rule);padding-top:10px}
+details summary{cursor:pointer;font-weight:600;color:var(--bodhi-text)}
+details .calc{margin-top:8px;display:flex;flex-direction:column;gap:6px;color:var(--muted)}
+.fact{display:grid;grid-template-columns:98px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px solid var(--rule);align-items:baseline}
+.fact:first-child{border-top:1.5px solid var(--ink)}
+.fact .n{font-family:var(--f-cond);font-weight:700;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.tile{padding:11px;text-align:left;font-size:13px;line-height:1.35}
+.tile:active{background:var(--bodhi-soft)}
+.binres{border:1.5px solid var(--ink);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:6px}
+.binchip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.binchip i{width:14px;height:14px;flex:none}
+.binbars{display:flex;flex-direction:column;gap:8px}
+.binbar{display:grid;grid-template-columns:140px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:12.5px}
+.binbar .t{height:12px;background:var(--sunk)}
+.binbar .t i{display:block;height:100%;transition:width .35s ease}
+.binbar b{text-align:right;font-family:var(--f-cond);font-size:16px;font-variant-numeric:tabular-nums}
+
+/* Cửa hàng */
+.reorder{background:var(--saffron-soft);border:1.5px solid var(--saffron);padding:14px;display:flex;flex-direction:column;gap:6px}
+.plist{border-top:1.5px solid var(--ink)}
+.prod{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:14px;border-bottom:1px solid var(--rule)}
+.prod svg{width:60px;height:60px}
+.prod .name{font-weight:600}
+.prod .sub{font-size:12.5px;color:var(--muted)}
+.prod .price{font-family:var(--f-cond);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.ptag{display:inline-block;font-family:var(--f-cond);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--bodhi);color:var(--on-bodhi);padding:1px 6px;margin-bottom:4px}
+.cartbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--ink);background:var(--surface);padding:10px 12px;margin-top:16px}
+.cartbar .btn{white-space:nowrap}
+.cartbar .num{font-size:20px}
+
+/* Tấm trượt từ đáy */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,16,12,.5)}
+.panel{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--paper);border-top:3px solid var(--ink);
+  padding-top:16px;padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:14px}
+.panel > *{flex-shrink:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{width:40px;height:40px;border:1.5px solid var(--ink);font-size:22px;line-height:1;flex:none;display:grid;place-items:center;text-align:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field > label,.field > .flbl{font-size:13px;font-weight:600}
+.field input[type=text],.field input[type=number],.field select{border:1.5px solid var(--ink);background:var(--surface);padding:10px 12px;width:100%}
+.selwrap{position:relative}
+.selwrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:block;border:1.5px solid var(--ink);padding:7px 11px;font-size:13px;background:var(--surface)}
+.opt input:checked + span{background:var(--bodhi);border-color:var(--bodhi);color:var(--on-bodhi)}
+.opt input:focus-visible + span{outline:2px solid var(--saffron);outline-offset:2px}
+.opt.warnopt input:checked + span{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+
+/* Pha trà */
+.strength{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink)}
+.strength button{border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:8px 4px;font-size:13px;background:var(--surface);text-align:center}
+.strength button b{display:block;font-family:var(--f-cond);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.strength button[aria-pressed="true"]{background:var(--saffron);color:var(--on-saffron)}
+.cupwrap{display:grid;place-items:center}
+.cupwrap svg{width:100%;max-width:250px;height:auto}
+.clock{font-family:var(--f-cond);font-weight:700;font-size:66px;line-height:.9;text-align:center;font-variant-numeric:tabular-nums}
+.steam path{fill:none;stroke:var(--muted);stroke-width:3;stroke-linejoin:miter;opacity:0}
+.brewing .steam path{animation:steam 2.6s ease-in-out infinite}
+.brewing .steam path:nth-child(2){animation-delay:.8s}
+.brewing .steam path:nth-child(3){animation-delay:1.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-12px)}}
+.breath{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center;border:1.5px solid var(--bodhi-text);background:var(--bodhi-soft);padding:12px}
+.boxb{width:100px;height:100px;position:relative}
+.boxb svg{width:100%;height:100%;display:block}
+.boxb .frame{fill:none;stroke:var(--rule);stroke-width:4}
+.boxb .core{fill:var(--bodhi-text);opacity:.22;transform-box:fill-box;transform-origin:center;transform:scale(.45);transition:transform var(--d,4s) linear}
+.boxb[data-phase="in"] .core,.boxb[data-phase="hold1"] .core{transform:scale(1)}
+.boxb .trace{fill:none;stroke:var(--bodhi-text);stroke-width:4;stroke-dasharray:368;stroke-dashoffset:368}
+.boxb.run .trace{animation:trace 16s linear infinite}
+@keyframes trace{to{stroke-dashoffset:0}}
+.boxb .phase{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-cond);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--bodhi-text);text-align:center}
+.breath b{display:block;font-size:15px;font-weight:600}
+.done-box{background:var(--bodhi-soft);border:1.5px solid var(--bodhi-text);padding:12px;display:flex;flex-direction:column;gap:10px}
+
+/* Quét lá */
+.viewfinder{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--sunk);border:1.5px solid var(--ink);overflow:hidden}
+.vf-img{position:absolute;inset:0;display:grid;place-items:center}
+.vf-img img{width:100%;height:100%;object-fit:cover}
+.vf-img svg{width:32%;height:auto;color:var(--bodhi-text)}
+.vf-c{position:absolute;width:26px;height:26px;border:3px solid var(--saffron)}
+.vf-c.tl{top:10px;left:10px;border-right:0;border-bottom:0}
+.vf-c.tr{top:10px;right:10px;border-left:0;border-bottom:0}
+.vf-c.bl{bottom:10px;left:10px;border-right:0;border-top:0}
+.vf-c.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.scanline{position:absolute;left:0;right:0;height:3px;background:var(--saffron);top:0;opacity:0}
+.scanning .scanline{opacity:1;animation:sweep 1.4s ease-in-out infinite alternate}
+@keyframes sweep{from{top:4%}to{top:94%}}
+.result{border:1.5px solid var(--ink);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:8px}
+.verdict{align-self:flex-start;font-family:var(--f-cond);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px}
+.verdict.ok{background:var(--bodhi);color:var(--on-bodhi)}
+.verdict.no{background:var(--warn);color:var(--surface)}
+.kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px 10px;font-size:13.5px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.conf{height:6px;background:var(--sunk);margin-top:4px}
+.conf i{display:block;height:100%;background:var(--bodhi-text)}
+.badge-sim{font-family:var(--f-cond);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Nguồn gốc */
+.trace-list{border-left:2px solid var(--ink);margin-left:6px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0 8px 16px;position:relative}
+.step::before{content:"";position:absolute;left:-8px;top:12px;width:14px;height:14px;background:var(--bodhi);border:3px solid var(--paper)}
+.step .d{font-family:var(--f-cond);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.step b{display:block;font-size:14px;font-weight:600}
+.step p{font-size:12.5px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom, 0px));z-index:40;background:var(--ink);color:var(--paper);padding:10px 14px;font-size:13.5px;max-width:min(420px, calc(100% - 32px))}
+
+@media (prefers-reduced-motion: reduce){
+  .brewing .steam path,.dots i,.scanning .scanline,.boxb.run .trace{animation:none}
+  .brewing .steam path{opacity:.4}
+  .boxb .core,.stage .track i,.binbar .t i{transition:none}
+}
+
+/* ================= Giao diện mềm: bo góc ở thẻ, nút, bong bóng chat; thêm màu nhấn; thêm phông Nunito và Dancing Script ================= */
+:root{
+  --f-round:"Nunito", "Be Vietnam Pro", system-ui, sans-serif;
+  --f-script:"Dancing Script", "Prata", cursive;
+  --r-s:10px; --r-m:16px; --r-l:22px; --r-pill:999px;
+  --mint:#2F7D4F; --mint-soft:#DDF1E4;
+  --sky:#2F6FA8; --sky-soft:#DCEAF7;
+  --peach:#B4502F; --peach-soft:#FBE4DA;
+  --lav:#6A55A8; --lav-soft:#ECE6F8;
+  --honey:#9A6A06; --honey-soft:#F7E8C4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --mint:#7CC896; --mint-soft:#183326; --sky:#8DBDE8; --sky-soft:#162636;
+    --peach:#F0A58C; --peach-soft:#3A2119; --lav:#B9A8EE; --lav-soft:#251F38;
+    --honey:#E9BF63; --honey-soft:#3A2C12;
+  }
+}
+:root[data-theme="dark"]{
+  --mint:#7CC896; --mint-soft:#183326; --sky:#8DBDE8; --sky-soft:#162636;
+  --peach:#F0A58C; --peach-soft:#3A2119; --lav:#B9A8EE; --lav-soft:#251F38;
+  --honey:#E9BF63; --honey-soft:#3A2C12;
+}
+
+/* Nút, chip: bo tròn hẳn, chữ Nunito */
+.btn{border-radius:var(--r-pill);font-family:var(--f-round);font-weight:800;font-size:14.5px;padding:9px 18px}
+.btn-out{border-color:var(--rule)}
+.linkbtn{font-family:var(--f-round);font-weight:800;font-size:13.5px;letter-spacing:0;text-transform:none}
+.prompt,.seg button,.opt span{border-radius:var(--r-pill);font-family:var(--f-round);font-weight:700;font-size:13.5px;border-color:transparent}
+.prompt:nth-child(4n+1){background:var(--mint-soft)}
+.prompt:nth-child(4n+2){background:var(--sky-soft)}
+.prompt:nth-child(4n+3){background:var(--lav-soft)}
+.prompt:nth-child(4n+4){background:var(--peach-soft)}
+.seg button,.opt span{background:var(--surface);border-color:var(--rule)}
+.status{border-radius:var(--r-pill);font-family:var(--f-round);font-weight:800;letter-spacing:0;text-transform:none;font-size:12px;border-width:1.5px}
+.ptag,.hotlbl,.verdict{border-radius:var(--r-pill);padding-inline:9px}
+
+/* Thanh trên: bo góc dưới, dòng phụ viết tay */
+.topbar{border-radius:0 0 var(--r-l) var(--r-l);position:relative;z-index:2}
+.brand-sub{font-family:var(--f-script);font-weight:700;font-size:17px;letter-spacing:0;text-transform:none;opacity:.92;line-height:1.1}
+.avatar{border-radius:50%;font-family:var(--f-round);font-weight:800;font-size:18px;background:rgba(255,255,255,.12)}
+
+/* Dải đã quét và khối hôm nay thành thẻ bo góc */
+.strip.g{width:calc(100% - 32px);margin:14px 16px 0;padding:11px 14px;border:0;border-radius:var(--r-m);background:var(--honey-soft)}
+.strip svg{color:var(--honey)}
+.strip .go{font-family:var(--f-round);font-weight:800;letter-spacing:0;text-transform:none;background:var(--surface);border-radius:var(--r-pill);padding:5px 11px;font-size:12.5px}
+.today.g{margin:12px 16px 0;border-radius:var(--r-l);padding:18px 16px 16px}
+.cells i{border-radius:var(--r-pill)}
+.today .btn-ghost-light{border-color:rgba(243,246,238,.7)}
+
+/* Tiêu đề mục nhẹ hơn */
+.head{border-top:1.5px solid var(--rule)}
+.h{color:var(--ink)}
+
+/* Câu hỏi nhanh: thẻ bo góc, mỗi câu một màu */
+.qlist{border-top:0;display:flex;flex-direction:column;gap:8px}
+.qrow{border:0;border-radius:var(--r-m);padding:12px 14px;font-family:var(--f-round);font-weight:700;font-size:14.5px;background:var(--surface)}
+.qrow:nth-child(5n+1){background:var(--mint-soft)}  .qrow:nth-child(5n+1)::after{border-color:var(--mint)}
+.qrow:nth-child(5n+2){background:var(--sky-soft)}   .qrow:nth-child(5n+2)::after{border-color:var(--sky)}
+.qrow:nth-child(5n+3){background:var(--lav-soft)}   .qrow:nth-child(5n+3)::after{border-color:var(--lav)}
+.qrow:nth-child(5n+4){background:var(--peach-soft)} .qrow:nth-child(5n+4)::after{border-color:var(--peach)}
+.qrow:nth-child(5n+5){background:var(--honey-soft)} .qrow:nth-child(5n+5)::after{border-color:var(--honey)}
+.qrow::after{border-top-width:2.5px;border-right-width:2.5px;border-radius:2px}
+
+/* Lưới công cụ và thông số: thẻ rời, bo góc, mỗi thẻ một màu */
+.grid2,.grid4{border:0;gap:10px}
+.grid4{gap:8px}
+.grid2 > *,.grid4 > *{border:0;border-radius:var(--r-m)}
+.tool{padding:15px 14px}
+.tool svg{width:30px;height:30px;padding:5px;border-radius:var(--r-s);background:var(--surface);stroke-linecap:round;stroke-linejoin:round}
+.tool b{font-family:var(--f-round);font-weight:800;font-size:15px}
+#btnLeaf{background:var(--mint-soft)} #btnLeaf svg{color:var(--mint)}
+.grid2 > .tool:nth-child(2){background:var(--sky-soft)} .grid2 > .tool:nth-child(2) svg{color:var(--sky)}
+.grid2 > .tool:nth-child(3){background:var(--peach-soft)} .grid2 > .tool:nth-child(3) svg{color:var(--peach)}
+.grid2 > .tool:nth-child(4){background:var(--lav-soft)} .grid2 > .tool:nth-child(4) svg{color:var(--lav)}
+.spec{padding:12px 8px;text-align:center}
+.grid4 > .spec:nth-child(1){background:var(--mint-soft)}  .grid4 > .spec:nth-child(1) b{color:var(--mint)}
+.grid4 > .spec:nth-child(2){background:var(--sky-soft)}   .grid4 > .spec:nth-child(2) b{color:var(--sky)}
+.grid4 > .spec:nth-child(3){background:var(--peach-soft)} .grid4 > .spec:nth-child(3) b{color:var(--peach)}
+.grid4 > .spec:nth-child(4){background:var(--lav-soft)}   .grid4 > .spec:nth-child(4) b{color:var(--lav)}
+#wasteTiles > *{background:var(--surface);border:1.5px solid var(--rule);font-family:var(--f-round);font-weight:700}
+.tile:active,.tool:active{filter:brightness(.96)}
+
+/* Nhãn hộp */
+.label{border-radius:var(--r-m)}
+.label .lot{border-radius:6px}
+.qrbox{border-radius:var(--r-s)}
+
+/* Thanh tab: viên thuốc màu riêng cho từng tab */
+.tabs{border-top:1.5px solid var(--rule);padding-top:4px}
+.tab{font-family:var(--f-round);font-weight:700;font-size:11.5px;letter-spacing:0;text-transform:none;gap:2px}
+.tab svg{width:52px;height:30px;padding:4px 15px;border-radius:var(--r-pill);stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{background:transparent;color:var(--ink);font-weight:800}
+.tab[aria-current="page"][data-view="trang-chu"] svg{background:var(--mint-soft);color:var(--mint)}
+.tab[aria-current="page"][data-view="tro-ly"] svg{background:var(--lav-soft);color:var(--lav)}
+.tab[aria-current="page"][data-view="lich"] svg{background:var(--sky-soft);color:var(--sky)}
+.tab[aria-current="page"][data-view="xanh"] svg{background:var(--mint-soft);color:var(--mint)}
+.tab[aria-current="page"][data-view="chuan"] svg{background:var(--peach-soft);color:var(--peach)}
+
+/* Trò chuyện: bong bóng bo tròn, chữ Nunito */
+.chat-head{border-bottom:1.5px solid var(--rule)}
+.bot-av{border-radius:50%;background:var(--lav-soft)}
+.bot-av svg{color:var(--lav)}
+.who span{font-family:var(--f-script);font-weight:700;font-size:16.5px;color:var(--lav)}
+.msg{font-family:var(--f-round);font-weight:500;font-size:15px;line-height:1.5;border-radius:18px}
+.msg.bot{border:0;background:var(--surface);border-bottom-left-radius:6px;box-shadow:0 1px 0 var(--rule)}
+.msg.user{border-bottom-right-radius:6px}
+.dots i{border-radius:50%}
+.composer{gap:8px}
+.composer input{border-radius:var(--r-pill);border:1.5px solid var(--rule);padding:11px 16px}
+
+/* Lịch */
+.note-line{border-radius:var(--r-s);border:0;background:var(--honey-soft)}
+.check{border-radius:50%;border-color:var(--rule)}
+.locked{border-radius:var(--r-m)}
+.day .cups i{border-radius:4px}
+.bar,.bar i,.stage .track,.stage .track i,.binbar .t,.binbar .t i,.conf,.conf i{border-radius:var(--r-pill)}
+.bar{border:0}
+.slot .time{color:var(--sky)}
+.slot.done .time{color:var(--mint)}
+
+/* Xanh */
+.advice{border:0;border-radius:var(--r-m);background:var(--mint-soft)}
+.binres,.result,.done-box{border-radius:var(--r-m)}
+.binchip i{border-radius:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{border-radius:50%;margin-top:-8px;border-color:var(--surface)}
+input[type=range]::-moz-range-track{height:6px;border-radius:var(--r-pill);background:var(--rule)}
+input[type=range]::-moz-range-thumb{border-radius:50%;border-color:var(--surface)}
+.fact .n{color:var(--peach)}
+
+/* Cửa hàng */
+.reorder{border:0;border-radius:var(--r-m);background:var(--peach-soft)}
+.cartbar{border-radius:var(--r-m);border-width:1.5px}
+.prod .price{color:var(--peach)}
+
+/* Tấm trượt: bo góc trên, có thanh kéo */
+.panel{border-top:0;border-radius:24px 24px 0 0}
+.panel::before{content:"";width:42px;height:5px;border-radius:var(--r-pill);background:var(--rule);align-self:center;margin:-6px 0 -4px}
+.x{border-radius:50%;border-color:var(--rule)}
+.field input[type=text],.field input[type=number],.field select{border-radius:var(--r-s);border-color:var(--rule)}
+.strength{border:0;gap:8px}
+.strength button{border:1.5px solid var(--rule);border-radius:var(--r-m);font-family:var(--f-round);font-weight:600}
+.strength button b{font-family:var(--f-round);font-weight:800;text-transform:none;letter-spacing:0;font-size:17px}
+.breath{border:0;border-radius:var(--r-m);background:var(--sky-soft)}
+.breath b{font-family:var(--f-script);font-weight:700;font-size:21px;color:var(--sky)}
+.boxb .frame{stroke-linejoin:round}
+.boxb .core{fill:var(--sky)}
+.boxb .trace{stroke:var(--sky);stroke-linecap:round}
+.boxb .phase{color:var(--sky)}
+.viewfinder{border-radius:var(--r-m);border-color:var(--rule)}
+.vf-c.tl{border-top-left-radius:12px}.vf-c.tr{border-top-right-radius:12px}
+.vf-c.bl{border-bottom-left-radius:12px}.vf-c.br{border-bottom-right-radius:12px}
+.scanline{border-radius:var(--r-pill)}
+.step::before{border-radius:50%}
+.toast{border-radius:var(--r-pill);font-family:var(--f-round);font-weight:700}
+
+/* ================= An Diệp 2: bộ 5 chuẩn, kiểm tra nhãn gói trà ================= */
+.tab[aria-current="page"][data-view="chuan"] svg{background:var(--honey-soft);color:var(--honey)}
+#btnLabel{background:var(--honey-soft)} #btnLabel svg{color:var(--honey)}
+.stdlist{display:flex;flex-direction:column;gap:10px}
+.std{background:var(--surface);border-radius:var(--r-m);padding:14px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:start}
+.std > *:not(.no){grid-column:2}
+.std .no{grid-row:1 / span 4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-round);font-weight:800;font-size:18px;background:var(--mint-soft);color:var(--mint)}
+.std .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.std .top b{font-family:var(--f-round);font-weight:800;font-size:16px}
+.std p{font-size:13.5px}
+.std .src{font-size:11.5px;color:var(--muted)}
+.std .act{margin-top:6px}
+.chip{display:inline-block;border-radius:var(--r-pill);font-family:var(--f-round);font-weight:800;font-size:12px;padding:3px 10px;white-space:nowrap}
+.chip.ok{background:var(--mint-soft);color:var(--mint)}
+.chip.warn{background:var(--honey-soft);color:var(--honey)}
+.chip.stop{background:var(--warn-soft);color:var(--warn)}
+.std.s-warn .no{background:var(--honey-soft);color:var(--honey)}
+.std.s-stop .no{background:var(--warn-soft);color:var(--warn)}
+.scorebox{background:var(--bodhi);color:var(--on-bodhi);border-radius:var(--r-l);padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.scorebox .big{font-family:var(--f-cond);font-weight:700;font-size:60px;line-height:.9;font-variant-numeric:tabular-nums}
+.scorebox .big small{font-size:26px;opacity:.65}
+.scorebox p{font-size:13.5px;opacity:.9}
+.scorebox .lab{color:inherit;opacity:.75}
+.finds{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.finds li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px;padding:8px 10px;border-radius:var(--r-s);background:var(--paper)}
+.finds li .chip{margin-top:1px}
+.labelart{width:30%;height:auto;color:var(--honey)}
+.srclist{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 100 140"><path d="M50 56 C51 84 48 110 50 137" style="stroke:currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M49 128 C36 124 26 116 16 104 L26 106 L21 96 L31 101 L28 90 L38 100 C43 109 46 118 49 128Z" style="fill:currentColor"/><path d="M51 124 C64 120 74 112 84 100 L74 102 L79 92 L69 97 L72 86 L62 96 C57 105 54 114 51 124Z" style="fill:currentColor"/><g style="fill:currentColor"><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(0.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(22.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(45.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(67.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(90.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(112.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(135.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(157.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(180.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(202.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(225.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(247.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(270.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(292.5 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(315.0 50 38)"/><ellipse cx="50" cy="15" rx="4.6" ry="12" transform="rotate(337.5 50 38)"/></g><circle cx="50" cy="38" r="8.5" style="fill:var(--paper)" opacity=".55"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" style="stroke:currentColor" stroke-width="2.8" stroke-linecap="square"/></symbol>
+    <symbol id="ic-label" viewBox="0 0 100 120"><rect x="8" y="6" width="84" height="108" rx="10" style="fill:none;stroke:currentColor" stroke-width="5"/><path d="M22 30h56M22 46h56M22 62h38M22 78h46M22 94h30" style="stroke:currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="topbar g">
+    <div class="brand">
+      <svg><use href="#leaf"/></svg>
+      <div><div class="brand-name">An Diệp</div><div class="brand-sub">Chuẩn hoá từng tách trà</div></div>
+    </div>
+    <button class="avatar" id="btnProfile" type="button" aria-label="Mở hồ sơ sức khỏe">M</button>
+  </header>
+
+  <main>
+    <!-- ============ HÔM NAY ============ -->
+    <section class="view" id="view-trang-chu" aria-label="Hôm nay">
+      <div class="scroll">
+        <button class="strip g" type="button" id="btnTea">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3"/></svg>
+          <div><b id="teaName">Trà bồ công anh túi lọc</b><span id="teaSub">3 g/túi · chưa rõ loài</span></div>
+          <span class="go">Kiểm tra nhãn</span>
+        </button>
+
+        <div class="today g" id="todayCard"></div>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Hỏi An Diệp</h2><span class="lab">Trợ lý theo gói trà</span></div>
+          <div class="qlist" id="homeQs"></div>
+        </section>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Công cụ</h2><span class="lab">AI và sống xanh</span></div>
+          <div class="grid2">
+            <button class="tool" type="button" id="btnLabel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>
+              <b>Đọc nhãn gói trà bằng AI</b><span>Chụp nhãn, AI xác định loài, liều và lưu ý</span>
+            </button>
+            <button class="tool" type="button" data-go="xanh" data-anchor="phan-loai">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 7h16M10 4h4M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></svg>
+              <b>Phân loại rác bằng AI</b><span>Chụp món rác, biết bỏ vào thùng nào</span>
+            </button>
+            <button class="tool" type="button" data-go="xanh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M3 20h18"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg>
+              <b>Dấu chân carbon</b><span>Một tách trà thải bao nhiêu CO₂?</span>
+            </button>
+            <button class="tool" type="button" data-brew>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M5 9h11l-1 10H6z"/><path d="M16 11h3v4h-3.4"/><path d="M8 3v3M11 3v3"/></svg>
+              <b>Pha trà, thư giãn</b><span>Đúng tỉ lệ nước, hẹn giờ hãm, thở hộp</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Chuẩn cho gói trà này</h2><span class="lab">Mỗi túi</span></div>
+          <div class="grid4" id="teaSpec"></div>
+          <p class="small muted" style="margin-top:10px">Theo chuyên luận của Cơ quan Dược phẩm châu Âu (EMA, 2021): 1–5 g trong 150 ml nước, 2–3 lần mỗi ngày. Giữ tổng dưới 10 g mỗi ngày, ngưỡng mà Bộ Y tế Canada yêu cầu cảnh báo người bệnh tim mạch, thận, tiểu đường.</p>
+        </section>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Nói đúng về bồ công anh</h2></div>
+          <div class="dl">
+            <div><span class="k">Truyền thống</span><p>EMA công nhận cách dùng truyền thống: hỗ trợ khi đầy bụng, chậm tiêu nhẹ, ăn kém ngon và lợi tiểu nhẹ.</p></div>
+            <div><span class="k">Nghiên cứu</span><p>Trên người mới có một nghiên cứu nhỏ (17 người, 1 ngày) thấy tăng số lần đi tiểu. Chống oxy hóa, kháng viêm, diệt tế bào ung thư mới thấy trong phòng thí nghiệm hoặc trên chuột.</p></div>
+            <div><span class="k">Cam kết</span><p>An Diệp không nói trà chữa bệnh. Khi có dấu hiệu bất thường, trợ lý khuyên bạn đi khám.</p></div>
+          </div>
+        </section>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Tem QR</h2><span class="lab">Dán lên gói trà</span></div>
+          <div class="label" aria-label="Tem có mã QR mở An Diệp">
+            <svg class="wm"><use href="#leaf"/></svg>
+            <div class="txt">
+              <div class="lab">Tem dán gói trà</div>
+              <div class="bn">An Diệp</div>
+              <div class="bs">Quét mã để chuẩn hoá tách trà bồ công anh</div>
+              <div class="lot">5 CHUẨN CHO MỖI TÁCH</div>
+              <div style="margin-top:10px"><button class="btn btn-out" type="button" id="btnQrSave" hidden>Tải mã QR</button></div>
+            </div>
+            <div class="qrbox"><svg role="img" aria-label="Mã QR mở ứng dụng An Diệp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#ffffff"/><path fill="#16231A" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM32 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM32 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM31 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM31 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg><div class="qrcap">Quét mở trợ lý</div></div>
+          </div>
+        </section>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Uống xong, xử lý thế nào?</h2></div>
+          <ol class="abc small">
+            <li><b>a)</b><span>Bã trà: rác thực phẩm, hữu cơ. Ủ phân hoặc vùi vào gốc cây.</span></li>
+            <li><b>b)</b><span>Túi lọc giấy: bỏ cùng bã nếu không có ghim kim loại. Túi lưới nylon: cắt túi đổ bã, túi bỏ rác còn lại.</span></li>
+            <li><b>c)</b><span>Túi tráng bạc đựng trà, gói hút ẩm, màng co nilon: rác còn lại.</span></li>
+            <li><b>d)</b><span>Hộp giấy: rác tái chế, gấp dẹt trước khi bỏ.</span></li>
+          </ol>
+        </section>
+
+        <p class="foot g">Bản demo dự án sinh viên. Thông tin chỉ để tham khảo, không thay thế tư vấn của bác sĩ.</p>
+      </div>
+    </section>
+
+    <!-- ============ TRỢ LÝ ============ -->
+    <section class="view" id="view-tro-ly" aria-label="Trợ lý An Diệp" hidden>
+      <div class="chat-head g">
+        <div class="bot-av"><svg><use href="#leaf"/></svg></div>
+        <div class="who"><b>An Diệp</b><span class="small muted">Trợ lý chuẩn hoá tách trà</span></div>
+        <span class="status" id="status" data-mode="connecting">Đang kết nối</span>
+      </div>
+      <div class="msgs g" id="msgs" aria-live="polite"></div>
+      <div class="prompts g" id="chatChips"></div>
+      <form class="composer g" id="composer" autocomplete="off">
+        <input id="chatInput" type="text" placeholder="Hỏi về liều, giờ uống, lưu ý…" aria-label="Câu hỏi cho An Diệp">
+        <button class="btn btn-pri" id="chatSend" type="submit">Gửi</button>
+      </form>
+      <p class="disclaim g">An Diệp cung cấp thông tin tham khảo, không thay thế bác sĩ.</p>
+    </section>
+
+    <!-- ============ LỊCH ============ -->
+    <section class="view" id="view-lich" aria-label="Lịch uống" hidden>
+      <div class="scroll" id="planScroll"></div>
+    </section>
+
+    <!-- ============ XANH ============ -->
+    <section class="view" id="view-xanh" aria-label="Sống xanh" hidden>
+      <div class="scroll">
+        <section class="sec g stack">
+          <div class="head" style="margin-bottom:0"><h2 class="h">Dấu chân carbon một tách</h2><span class="lab">LCA</span></div>
+          <div><div class="total" id="lcaTotal">0 <small>g CO₂e / tách</small></div><p class="small muted" id="lcaYear" style="margin-top:8px"></p></div>
+
+          <div class="ctrl"><div class="lbl"><label for="lcaWater">Nước đun cho mỗi tách</label><output id="lcaWaterOut" for="lcaWater">500 ml</output></div>
+            <input id="lcaWater" type="range" min="150" max="1000" step="50" value="500"></div>
+          <div class="ctrl"><div class="lbl">Cách đun nước</div><div class="seg" data-key="heat"><button type="button" data-v="elec">Ấm điện</button><button type="button" data-v="gas">Bếp gas</button></div></div>
+          <div class="ctrl"><div class="lbl">Cách mua trà</div><div class="seg" data-key="ship"><button type="button" data-v="single">Đặt giao riêng 1 gói</button><button type="button" data-v="store">Mua ở cửa hàng gần nhà</button></div></div>
+          <div class="ctrl"><div class="lbl">Bã trà sau khi uống</div><div class="seg" data-key="eol"><button type="button" data-v="compost">Ủ phân</button><button type="button" data-v="landfill">Bỏ rác chung</button></div></div>
+
+          <div class="stages" id="lcaStages" role="list" aria-label="Phát thải theo từng khâu"></div>
+
+          <div class="advice">
+            <div class="lab" style="color:var(--bodhi-text)">An Diệp tìm điểm nóng phát thải</div>
+            <ol id="lcaAdvice"></ol>
+            <button class="btn btn-pri" type="button" id="lcaAsk">Nhờ An Diệp phân tích</button>
+          </div>
+
+          <details>
+            <summary>Cách tính và nguồn số liệu</summary>
+            <div class="calc">
+              <p>a) Đun nước: Q = m · c · ΔT, với c = 4,186 kJ/(kg·K), nước máy 28°C lên 100°C. Ấm điện hiệu suất 80%; bếp gas hiệu suất 45%, khí LPG 63,1 g CO₂/MJ (chỉ tính phần đốt).</p>
+              <p>b) Điện lưới Việt Nam: 0,681 kg CO₂e/kWh (năm 2024, ĐH Bách khoa Hà Nội cùng Bộ Nông nghiệp và Môi trường).</p>
+              <p>c) Sản xuất trà và bao bì: ước tính của nhóm cho một túi (sấy, nghiền, đóng túi, hộp giấy).</p>
+              <p>d) Giao hàng: xe máy 5 km, khoảng 46 g CO₂/km (2 lít xăng/100 km × 2,3 kg CO₂/lít), chia cho số túi mỗi lần giao.</p>
+              <p>e) Mọi số liệu chỉ để minh họa phương pháp, chưa phải LCA đã kiểm định.</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="sec g">
+          <div class="head"><h2 class="h">Túi lọc làm bằng gì cũng quan trọng</h2><span class="lab">Vi nhựa</span></div>
+          <div>
+            <div class="fact"><div class="n">11,6 tỉ</div><p class="small">hạt vi nhựa và 3,1 tỉ hạt nano nhựa có thể thoát ra từ một túi lọc nhựa khi ngâm nước ở nhiệt độ pha trà (Hernandez và cs., 2019).</p></div>
+            <div class="fact"><div class="n">≈ 9 lần</div><p class="small">túi lọc polypropylene nhả nhiều hạt hơn túi giấy cellulose (Banaei và cs., 2024). An Diệp hỏi vật liệu túi trên nhãn để chỉ đúng thùng rác.</p></div>
+          </div>
+        </section>
+
+        <section class="sec g stack" id="phan-loai">
+          <div class="head" style="margin-bottom:0"><h2 class="h">Phân loại rác bằng AI</h2><span class="lab">Thị giác máy tính</span></div>
+          <p class="small muted">Chụp một món rác để AI chỉ đúng thùng, hoặc chọn nhanh bên dưới.</p>
+          <div class="row2" id="wastePhotoRow" hidden>
+            <label class="btn btn-pri" for="wasteFile">Chụp món rác</label>
+            <input class="vh" id="wasteFile" type="file" accept="image/*" capture="environment">
+          </div>
+          <div class="grid2" id="wasteTiles"></div>
+          <div id="wasteResult" aria-live="polite"></div>
+          <div>
+            <div class="boxrow"><h3 class="lab" style="color:var(--ink)">Thống kê 7 ngày của bạn</h3><button class="linkbtn" type="button" id="wasteReset">Xóa</button></div>
+            <p class="small muted" id="wasteSummary" style="margin:4px 0 10px"></p>
+            <div class="binbars" id="wasteBars"></div>
+          </div>
+          <p class="small muted">Nhóm rác theo Luật Bảo vệ môi trường 2020: rác tái chế, rác thực phẩm, rác còn lại. Rác nguy hại như pin, bóng đèn được thu gom riêng.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ 5 CHUẨN ============ -->
+    <section class="view" id="view-chuan" aria-label="5 chuẩn" hidden>
+      <div class="scroll" id="chuanScroll"></div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Điều hướng">
+    <button class="tab" type="button" data-view="trang-chu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M4 11l8-6 8 6v9h-5v-5H9v5H4z"/></svg>Hôm nay</button>
+    <button class="tab" type="button" data-view="tro-ly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M4 5h16v11h-9l-4 3v-3H4z"/><path d="M8 10.5h1.5M11.25 10.5h1.5M14.5 10.5H16" stroke-width="2.2"/></svg>An Diệp</button>
+    <button class="tab" type="button" data-view="lich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M4 5h16v15H4z"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Lịch</button>
+    <button class="tab" type="button" data-view="xanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Xanh</button>
+    <button class="tab" type="button" data-view="chuan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1"/><path d="M11 7h9M11 13h9M11 19h9"/></svg>5 chuẩn</button>
+  </nav>
+</div>
+
+<!-- Pha trà -->
+<div class="sheet" id="sheetBrew" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="brewTitle">
+    <div class="panel-head"><h2 class="h" id="brewTitle">Pha trà, thư giãn</h2><button class="x" type="button" data-close aria-label="Đóng">×</button></div>
+    <p class="small muted" id="brewInfo">1 túi · 150–200 ml nước vừa sôi · đậy nắp khi hãm.</p>
+    <div class="strength" id="strength">
+      <button type="button" data-sec="300"><b>Nhạt</b>5 phút</button>
+      <button type="button" data-sec="420" aria-pressed="true"><b>Vừa</b>7 phút</button>
+      <button type="button" data-sec="600"><b>Đậm</b>10 phút</button>
+    </div>
+    <div class="cupwrap" id="cupwrap">
+      <svg viewBox="0 0 260 200" role="img" aria-label="Ly trà đang hãm">
+        <defs><clipPath id="cupclip"><polygon points="72,44 188,44 176,176 84,176"/></clipPath></defs>
+        <g class="steam"><path d="M104 36 l6 -8 l-6 -8 l6 -8"/><path d="M130 36 l6 -8 l-6 -8 l6 -8"/><path d="M156 36 l6 -8 l-6 -8 l6 -8"/></g>
+        <rect x="50" y="180" width="160" height="8" style="fill:var(--rule)"/>
+        <g clip-path="url(#cupclip)">
+          <rect x="60" y="40" width="140" height="140" style="fill:var(--surface)"/>
+          <rect id="liquid" x="60" y="70" width="140" height="110" fill="#E9E1B4"/>
+          <rect x="112" y="98" width="34" height="42" fill="#F4EEDD" opacity=".55" transform="rotate(-6 129 119)"/>
+        </g>
+        <polygon points="72,44 188,44 176,176 84,176" fill="none" style="stroke:var(--ink)" stroke-width="3" stroke-linejoin="miter"/>
+        <polyline points="129,100 129,50 152,24 200,24" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/>
+        <rect x="200" y="24" width="34" height="42" style="fill:var(--saffron-soft);stroke:var(--ink)" stroke-width="2"/>
+        <g transform="translate(209 31)" style="color:var(--honey)"><use href="#leaf" width="16" height="22"/></g>
+      </svg>
+    </div>
+    <div class="clock" id="clock">07:00</div>
+    <div class="bar" style="margin-top:0"><i id="brewBar" style="width:0%"></i></div>
+    <div class="row2">
+      <button class="btn btn-pri" id="brewStart" type="button">Bắt đầu hãm</button>
+      <button class="btn btn-out" id="brewFast" type="button" aria-pressed="false">Tua nhanh ×10</button>
+    </div>
+    <div class="breath">
+      <div class="boxb" id="boxb" data-phase="hold2">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect class="frame" x="4" y="4" width="92" height="92"/>
+          <rect class="core" x="14" y="14" width="72" height="72"/>
+          <path class="trace" d="M4 4H96V96H4Z"/>
+        </svg>
+        <span class="phase" id="orbTxt">Sẵn sàng</span>
+      </div>
+      <div><b>Thở hộp cùng An Diệp</b><p class="small muted" id="breathTxt">Trong lúc chờ trà ngấm: hít vào 4 giây, giữ 4 giây, thở ra 4 giây, giữ 4 giây.</p></div>
+    </div>
+    <div class="done-box" id="brewDone" hidden>
+      <b>Trà đã ngấm. Nhấc túi ra, uống khi còn ấm.</b>
+      <p class="small">Uống trong ngày, không để trà qua đêm. Mỗi túi chỉ pha một lần để giữ đúng liều.</p>
+      <div class="row2"><button class="btn btn-pri" id="brewLog" type="button">Ghi vào lịch hôm nay</button><button class="btn btn-out" data-close type="button">Để sau</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Kiểm tra gói trà -->
+<div class="sheet" id="sheetLabel" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="labelTitle">
+    <div class="panel-head"><h2 class="h" id="labelTitle">Kiểm tra gói trà</h2><button class="x" type="button" data-close aria-label="Đóng">×</button></div>
+    <p class="small muted">AI đọc nhãn gói trà để biết loài, khối lượng mỗi túi và thành phần, rồi đối chiếu với bộ chuẩn. Dùng được với trà bồ công anh túi lọc của nhiều nhà sản xuất.</p>
+    <div class="viewfinder" id="scanbox">
+      <div class="vf-img" id="vfImg"><svg class="labelart" viewBox="0 0 100 120"><use href="#ic-label"/></svg></div>
+      <i class="vf-c tl"></i><i class="vf-c tr"></i><i class="vf-c bl"></i><i class="vf-c br"></i>
+      <div class="scanline"></div>
+    </div>
+    <div class="row2">
+      <label class="btn btn-pri" for="labelFile" id="labelPickLbl" hidden>Chụp nhãn gói trà</label>
+      <input class="vh" id="labelFile" type="file" accept="image/*" capture="environment">
+      <button class="btn btn-out" type="button" id="labelDemo">Xem đọc nhãn mẫu</button>
+    </div>
+    <p class="small muted" id="labelNote"></p>
+    <div id="labelResult" aria-live="polite"></div>
+    <div class="field"><span class="flbl">Loài ghi trên nhãn</span><div class="seg" data-tea="species"></div></div>
+    <div class="field"><span class="flbl">Khối lượng mỗi túi</span><div class="seg" data-tea="gram"></div></div>
+    <div>
+      <div class="head" style="margin-bottom:6px"><h3 class="lab" style="color:var(--ink)">Ba loài cùng tên bồ công anh</h3><span class="lab">Theo tài liệu</span></div>
+      <ol class="abc small">
+        <li><b>a)</b><span><i>Taraxacum officinale</i>: bồ công anh châu Âu, lá mọc sát đất thành hình hoa thị. Loài có chuyên luận của EMA.</span></li>
+        <li><b>b)</b><span><i>Lactuca indica</i>: bồ công anh Việt Nam, rau bồ cóc, thân đứng cao 0,6–1 m. Khác chi với loài trên.</span></li>
+        <li><b>c)</b><span><i>Taraxacum mongolicum</i>: dùng nhiều ở Trung Quốc, cùng chi với bồ công anh châu Âu.</span></li>
+      </ol>
+      <p class="small muted" style="margin-top:8px">Nhãn chỉ ghi “bồ công anh” thì chưa biết là loài nào. Khi đó An Diệp áp mức thận trọng chung: tối đa 3 túi mỗi ngày và sàng lọc người cần tránh.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Hồ sơ -->
+<div class="sheet" id="sheetProfile" hidden>
+  <form class="panel" id="profileForm" role="dialog" aria-modal="true" aria-labelledby="pfTitle">
+    <div class="panel-head"><h2 class="h" id="pfTitle">Hồ sơ sức khỏe</h2><button class="x" type="button" data-close aria-label="Đóng">×</button></div>
+    <p class="small muted" id="pfSampleNote">Đang dùng hồ sơ mẫu. Nhập thông tin của bạn để An Diệp sàng lọc và lên lịch riêng.</p>
+    <div class="field"><label for="pfName">An Diệp nên gọi bạn là</label><input id="pfName" type="text" maxlength="24"></div>
+    <div class="field"><span class="flbl">Bạn uống trà để</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="g-refresh"><span>Uống thay nước ngọt, trà sữa</span></label>
+        <label class="opt"><input type="checkbox" id="g-digest"><span>Nhẹ bụng sau bữa ăn</span></label>
+        <label class="opt"><input type="checkbox" id="g-appetite"><span>Ăn ngon miệng hơn</span></label>
+        <label class="opt"><input type="checkbox" id="g-heat"><span>Giải nhiệt ngày nóng</span></label>
+      </div>
+    </div>
+    <div class="field"><span class="flbl">Số túi mỗi ngày</span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="pfCups" id="c1" value="1"><span>1 túi</span></label>
+        <label class="opt"><input type="radio" name="pfCups" id="c2" value="2"><span>2 túi</span></label>
+        <label class="opt"><input type="radio" name="pfCups" id="c3" value="3"><span>3 túi (tối đa)</span></label>
+      </div>
+    </div>
+    <div class="field"><label for="pfBed">Giờ đi ngủ thường ngày</label>
+      <div class="selwrap"><select id="pfBed"><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option><option>23:00</option><option>23:30</option><option>00:00</option><option>00:30</option><option>01:00</option></select></div>
+    </div>
+    <div class="field"><span class="flbl">Lưu ý sức khỏe (nếu có)</span>
+      <div class="opts" id="pfFlags"></div>
+    </div>
+    <div class="field"><label for="pfBox">Gói đang dùng còn bao nhiêu túi</label><input id="pfBox" type="number" min="0" max="60" inputmode="numeric"></div>
+    <div class="row2"><button class="btn btn-pri" type="submit">Lưu hồ sơ</button><button class="btn btn-out" type="button" id="pfReset">Dùng hồ sơ mẫu</button></div>
+    <p class="small muted">Hồ sơ chỉ lưu trên máy của bạn.</p>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var BUILD = "web";
+  var QR_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\" shape-rendering=\"crispEdges\"><rect width=\"37\" height=\"37\" fill=\"#ffffff\"/><path fill=\"#16231A\" d=\"M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM32 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM32 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM31 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM31 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z\"/></svg>";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ================= Lưu trữ cá nhân ================= */
+  var store = {
+    get: function(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  var SAMPLE = { name:"Minh", goals:["digest","refresh"], cups:2, bed:"23:00", flags:[], sample:true };
+  var TEA0 = { name:"Trà bồ công anh túi lọc", species:"unknown", gram:3, size:30, ingredients:["bồ công anh","hoa nhài","cỏ ngọt"], read:false };
+  var profile = store.get("andiep.profile", null) || clone(SAMPLE);
+  var tea = store.get("andiep.tea", null) || clone(TEA0);
+  var logs = store.get("andiep.logs", {});
+  var box = store.get("andiep.box", { size:30, remaining:22 });
+  var lca = store.get("andiep.lca", { water:500, heat:"elec", ship:"single", eol:"compost" });
+  var waste = store.get("andiep.waste", {});
+
+  /* ================= Tiện ích ================= */
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function dayKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function nowHM(){ var d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function toMin(hm){ var a=hm.split(":"); return (+a[0])*60 + (+a[1]); }
+  function fromMin(x){ x=((x%1440)+1440)%1440; return pad(Math.floor(x/60))+":"+pad(x%60); }
+  var WD = ["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+  var WDS = ["CN","T2","T3","T4","T5","T6","T7"];
+  function dLabel(d){ return WD[d.getDay()]+", "+pad(d.getDate())+"/"+pad(d.getMonth()+1); }
+  function num(x, d){ return x.toLocaleString("vi-VN", { minimumFractionDigits:d||0, maximumFractionDigits:d||0 }); }
+  function gtxt(g){ return num(g, g%1 ? 1 : 0)+" g"; }
+  function nameOf(){ return (profile.name || "bạn").trim() || "bạn"; }
+  function todayLog(){ return logs[dayKey(new Date())] || []; }
+  function save(){ store.set("andiep.logs", logs); store.set("andiep.box", box); }
+  function saveTea(){ store.set("andiep.tea", tea); }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  var toastTimer;
+  function toast(msg){ var t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.hidden=true; }, 2800); }
+
+  /* ================= Năng lực của trang ================= */
+  var hasUse = !!(window.claude && typeof window.claude.use === "function");
+  var samplePromise = hasUse ? window.claude.use("sample").then(function(s){ return s || null; }, function(){ return null; }) : Promise.resolve(null);
+  var downloadsPromise = hasUse ? window.claude.use("downloads").then(function(d){ return d || null; }, function(){ return null; }) : Promise.resolve(null);
+  var canImages = false;
+  samplePromise.then(function(s){
+    chat.mode = s ? "online" : "offline"; renderStatus();
+    if (!s) { setVisionUI(); return; }
+    s.limits().then(function(l){ canImages = !!(l && l.images); setVisionUI(); }, function(){ setVisionUI(); });
+  });
+  downloadsPromise.then(function(d){ $("#btnQrSave").hidden = !d; });
+
+  /* ================= Bộ chuẩn ================= */
+  var SPECIES = {
+    taraxacum:{ name:"Bồ công anh châu Âu", sci:"Taraxacum officinale", note:"Loài có chuyên luận của Cơ quan Dược phẩm châu Âu (EMA). Bộ chuẩn An Diệp dựa trên chuyên luận này.", known:true },
+    lactuca:{ name:"Bồ công anh Việt Nam", sci:"Lactuca indica", note:"Rau bồ cóc, khác chi với bồ công anh châu Âu và chưa có chuyên luận EMA. An Diệp áp cùng mức thận trọng, không vượt 3 túi mỗi ngày.", known:true },
+    mongolicum:{ name:"Bồ công anh Trung Quốc", sci:"Taraxacum mongolicum", note:"Cùng chi Taraxacum với bồ công anh châu Âu, dùng nhiều ở Trung Quốc. An Diệp áp chuẩn của chi Taraxacum.", known:true },
+    unknown:{ name:"Nhãn chỉ ghi “bồ công anh”", sci:"chưa rõ loài", note:"Nhãn không ghi tên khoa học nên chưa biết là loài nào. An Diệp áp mức thận trọng chung cho cả ba loài.", known:false }
+  };
+  var FLAGS = [
+    { k:"pregnant", t:"Đang mang thai / cho con bú", lock:"Bạn đánh dấu đang mang thai hoặc cho con bú. EMA không khuyên dùng bồ công anh ở giai đoạn này vì chưa đủ dữ liệu an toàn. An Diệp tạm chưa lên lịch, hãy hỏi bác sĩ sản khoa." },
+    { k:"child", t:"Người uống dưới 12 tuổi", lock:"Người uống dưới 12 tuổi. EMA không khuyên dùng bồ công anh cho trẻ dưới 12 tuổi vì thiếu dữ liệu, dù có nhãn trà ghi dùng được cho trẻ nhỏ. An Diệp tạm chưa lên lịch, hãy hỏi bác sĩ nhi." },
+    { k:"allergy", t:"Dị ứng cây họ Cúc", lock:"Bạn từng dị ứng cây họ Cúc (cúc, vạn thọ, cỏ ngọt…). Bồ công anh thuộc họ Cúc nên EMA chống chỉ định cho người dị ứng họ này. An Diệp không lên lịch, hãy hỏi bác sĩ." },
+    { k:"kidney", t:"Bệnh thận, suy tim, tiểu đường", lock:"Bạn có bệnh thận, suy tim hoặc tiểu đường. EMA khuyên những người này tránh dùng lá bồ công anh vì có thể làm tăng kali máu. An Diệp tạm chưa lên lịch, hãy hỏi bác sĩ điều trị." },
+    { k:"liver", t:"Bệnh gan, sỏi mật, tắc mật", lock:"Bạn có bệnh gan hoặc bệnh đường mật. EMA không khuyên dùng bồ công anh khi có sỏi mật, tắc mật, viêm đường mật hay bệnh gan, vì cây kích thích tiết mật. An Diệp tạm chưa lên lịch, hãy hỏi bác sĩ." },
+    { k:"fluid", t:"Bác sĩ dặn hạn chế uống nước", lock:"Bác sĩ đã dặn bạn hạn chế uống nước. Trà bồ công anh lợi tiểu và EMA không khuyên dùng trong trường hợp này. An Diệp không lên lịch." },
+    { k:"meds", t:"Đang dùng thuốc điều trị" },
+    { k:"stomach", t:"Dạ dày nhạy cảm" }
+  ];
+  var FLAGMAP = {}; FLAGS.forEach(function(f){ FLAGMAP[f.k] = f; });
+  var ASTER = ["co ngot","cuc","atiso","ngai","cuc la ma","cuc hoa","kim cuc","van tho","stevia","chamomile"];
+  function maxCups(){ return Math.max(1, Math.min(3, Math.floor(9.99 / (tea.gram || 3)))); }
+
+  /* ================= Lịch uống cá nhân hóa ================= */
+  function buildPlan(p){
+    var f = new Set(p.flags||[]), g = new Set(p.goals||[]);
+    for (var i=0;i<FLAGS.length;i++){ var fl = FLAGS[i]; if (fl.lock && f.has(fl.k)) return { locked:true, flag:fl.k, reason:fl.lock }; }
+    var cap = maxCups();
+    var cups = Math.min(cap, Math.max(1, parseInt(p.cups,10) || 2));
+    var notes = [];
+    if (cap < 3) notes.push("Gói này "+gtxt(tea.gram)+" mỗi túi: tối đa "+cap+" túi/ngày để tổng lá dưới 10 g.");
+    if (f.has("meds")) { cups = 1; notes.push("Đang dùng thuốc: hỏi bác sĩ hoặc dược sĩ trước khi uống đều. Bồ công anh có thể cộng thêm tác dụng của thuốc lợi tiểu, thuốc tiểu đường. Nếu được đồng ý: tối đa 1 túi/ngày, cách giờ thuốc ít nhất 2 tiếng. Không ngưng thuốc để thay bằng trà."); }
+    var stomach = f.has("stomach");
+    if (stomach) notes.push("Dạ dày nhạy cảm: uống sau ăn 30 phút, pha nhạt (200 ml, hãm 5 phút). Ngừng nếu thấy ợ nóng, đau bụng.");
+    var bed = toMin(p.bed || "23:00"); if (bed < 720) bed += 1440;
+    var cutoff = bed - 300;
+    var all = {
+      morning:{ k:"morning", t:"08:30", title:"Sau bữa sáng", why: g.has("heat") ? "Bù nước đầu ngày, thay cho ly nước ngọt." : "Một tách nhẹ mở đầu ngày." },
+      prelunch:{ k:"prelunch", t:"11:00", title:"Trước bữa trưa 30 phút", why:"Uống trước bữa nửa giờ khi muốn ăn ngon miệng hơn, theo hướng dẫn của EMA." },
+      noon:{ k:"noon", t:"13:00", title:"Sau bữa trưa", why: g.has("digest") ? "Uống ấm sau bữa chính cho nhẹ bụng, nhâm nhi chậm." : "Nghỉ trưa với một tách ấm." },
+      afternoon:{ k:"afternoon", t:"15:30", title:"Giữa buổi chiều", why: g.has("refresh") ? "Giờ hay thèm trà sữa: đổi sang một tách không caffeine." : "Nghỉ tay giữa giờ học, uống chậm." },
+      last:{ k:"last", t:fromMin(Math.min(cutoff, 17*60+30)), title:"Tách cuối trong ngày", why:"Trước giờ ngủ ít nhất 5 tiếng, vì trà bồ công anh lợi tiểu." }
+    };
+    var order = ["morning"];
+    if (g.has("appetite") && !stomach) order.push("prelunch");
+    if (g.has("digest") || stomach) order.push("noon");
+    if (g.has("refresh")) order.push("afternoon");
+    ["noon","afternoon","last"].forEach(function(k){ if (order.indexOf(k)<0) order.push(k); });
+    var slots = order.map(function(k){ return all[k]; }).filter(function(s){ return toMin(s.t) <= cutoff; }).slice(0, cups);
+    slots.sort(function(a,b){ return toMin(a.t)-toMin(b.t); });
+    var uniq = []; slots.forEach(function(s){ if (!uniq.some(function(u){ return u.t===s.t; })) uniq.push(s); });
+    return { locked:false, cups:uniq.length, cap:cap, slots:uniq, notes:notes, cutoff:fromMin(cutoff), brew: stomach ? "200 ml · hãm 5 phút" : "150–200 ml · hãm 7 phút" };
+  }
+  function nextSlot(plan){
+    if (plan.locked) return null;
+    var done = todayLog().map(function(e){ return e.slot; });
+    for (var i=0;i<plan.slots.length;i++){ if (done.indexOf(plan.slots[i].t)<0) return plan.slots[i]; }
+    return null;
+  }
+  function logCup(slotT){
+    var k = dayKey(new Date()); var arr = logs[k] || (logs[k]=[]);
+    arr.push({ t: nowHM(), slot: slotT || null });
+    box.remaining = Math.max(0, box.remaining-1); save();
+    var plan = buildPlan(profile), cap = maxCups();
+    if (arr.length > cap) toast("Hôm nay đã quá "+cap+" túi. An Diệp khuyên dừng ở đây.");
+    else if (arr.length === cap) toast("Đủ "+cap+" túi cho hôm nay rồi nhé.");
+    else if (!plan.locked && toMin(nowHM()) > toMin(plan.cutoff) && toMin(nowHM()) > 12*60) toast("Đã quá "+plan.cutoff+": trà lợi tiểu, tách sau để ngày mai nhé.");
+  }
+  function unlogSlot(slotT){
+    var arr = logs[dayKey(new Date())] || [];
+    var i = arr.findIndex(function(e){ return e.slot===slotT; });
+    if (i>=0){ arr.splice(i,1); box.remaining = Math.min(60, box.remaining+1); save(); }
+  }
+  function logNext(){ var n = nextSlot(buildPlan(profile)); logCup(n ? n.t : null); }
+  function runOutDate(plan){
+    if (plan.locked) return null;
+    var left = box.remaining - Math.max(0, plan.cups - todayLog().length);
+    var days = Math.max(0, Math.floor(left / Math.max(1, plan.cups)));
+    var d = new Date(); d.setDate(d.getDate()+days);
+    return { days:days, date:d };
+  }
+
+  /* ================= LCA ================= */
+  var EF_GRID = 0.681; // kg CO2e/kWh, lưới điện VN 2024
+  function lcaCompute(o){
+    var qkJ = o.water/1000 * 4.186 * 72;
+    var heat = o.heat==="gas" ? (qkJ/0.45/1000)*63.1 : (qkJ/0.8/3600)*EF_GRID*1000;
+    var stages = [
+      { k:"prod", name:"Sản xuất trà", v:5.9, hint:"Sấy, nghiền, đóng túi ở nhà sản xuất: ước tính của nhóm." },
+      { k:"pack", name:"Bao bì", v:1.8 },
+      { k:"ship", name:"Vận chuyển đến bạn", v: o.ship==="store" ? 0.6 : 11.6 },
+      { k:"heat", name:"Đun nước pha", v:heat },
+      { k:"eol",  name:"Xử lý bã và túi", v: o.eol==="landfill" ? 3.6 : 0.2 }
+    ];
+    var total = stages.reduce(function(a,s){ return a+s.v; }, 0);
+    var hot = stages.reduce(function(a,s){ return s.v>a.v ? s : a; }, stages[0]);
+    return { stages:stages, total:total, hot:hot };
+  }
+  function cupsPerDay(){ var p = buildPlan(profile); return p.locked ? 2 : p.cups; }
+  function lcaAdvice(o){
+    var base = lcaCompute(o).total, tips = [];
+    function tryOpt(patch, text){
+      var n = Object.assign({}, o, patch); var t = lcaCompute(n).total;
+      if (base - t > 0.3) tips.push({ save: base - t, text: text });
+    }
+    if (o.water > 200) tryOpt({ water:200 }, "Chỉ đun đúng 200 ml cho mỗi tách thay vì "+o.water+" ml.");
+    if (o.ship === "single") tryOpt({ ship:"store" }, "Mua trà ở cửa hàng gần nhà khi tiện đường, thay vì đặt giao riêng một gói.");
+    if (o.eol === "landfill") tryOpt({ eol:"compost" }, "Ủ bã trà thay vì bỏ rác chung, tránh khí metan ở bãi chôn lấp.");
+    tips.sort(function(a,b){ return b.save-a.save; });
+    return tips;
+  }
+  function renderLCA(){
+    var r = lcaCompute(lca), max = r.hot.v || 1;
+    $("#lcaTotal").innerHTML = num(r.total,1)+' <small>g CO₂e / tách</small>';
+    var c = cupsPerDay(), yearKg = r.total*c*365/1000;
+    $("#lcaYear").textContent = "Uống "+c+" tách mỗi ngày: khoảng "+num(yearKg,1)+" kg CO₂e một năm, tương đương đi xe máy "+num(yearKg*1000/46,0)+" km.";
+    $("#lcaWater").value = lca.water; $("#lcaWaterOut").textContent = lca.water+" ml";
+    $$("#view-xanh .seg").forEach(function(s){ var k=s.dataset.key; s.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.v===lca[k])); }); });
+    $("#lcaStages").innerHTML = r.stages.map(function(s){
+      var pct = r.total ? s.v/r.total*100 : 0, hot = s===r.hot;
+      return '<div class="stage'+(hot?' hot':'')+'" role="listitem" title="'+esc(s.name)+': '+num(s.v,2)+' g CO₂e ('+num(pct,0)+'%)">'+
+        '<div class="row"><span>'+esc(s.name)+(hot?'<span class="hotlbl">Điểm nóng</span>':'')+'</span><b>'+num(s.v,1)+' g · '+num(pct,0)+'%</b></div>'+
+        '<div class="track"><i style="width:'+(s.v/max*100).toFixed(1)+'%"></i></div>'+
+        (s.hint?'<p class="small muted" style="margin-top:3px">'+esc(s.hint)+'</p>':'')+'</div>';
+    }).join("");
+    var tips = lcaAdvice(lca);
+    $("#lcaAdvice").innerHTML = '<li>Khâu phát thải nhiều nhất: <b>'+esc(r.hot.name.toLowerCase())+'</b>, chiếm '+num(r.hot.v/r.total*100,0)+'% tổng.</li>'+
+      (tips.length ? tips.slice(0,3).map(function(t,i){ return '<li>'+"abc"[i]+') '+esc(t.text)+' Giảm khoảng <b>'+num(t.save,1)+' g</b> mỗi tách.</li>'; }).join("")
+                   : '<li>Bạn đã chọn các phương án phát thải thấp nhất trong mô hình này.</li>');
+    store.set("andiep.lca", lca);
+  }
+  $("#lcaWater").addEventListener("input", function(){ lca.water = +this.value; renderLCA(); });
+  $$("#view-xanh .seg").forEach(function(s){ s.addEventListener("click", function(e){ var b=e.target.closest("button[data-v]"); if(!b) return; lca[s.dataset.key]=b.dataset.v; renderLCA(); }); });
+  $("#lcaAsk").addEventListener("click", function(){
+    var r = lcaCompute(lca);
+    ask("Phân tích dấu chân carbon một tách trà của mình: "+r.stages.map(function(s){ return s.name.toLowerCase()+" "+num(s.v,1)+" g"; }).join(", ")+"; tổng "+num(r.total,1)+" g CO₂e. Khâu nào cần cải thiện và mình nên làm gì?");
+  });
+
+  /* ================= Phân loại rác ================= */
+  var BINS = {
+    huu_co:{ name:"Rác thực phẩm, hữu cơ", c:"var(--bin-food)" },
+    tai_che:{ name:"Rác tái chế", c:"var(--bin-recycle)" },
+    con_lai:{ name:"Rác còn lại", c:"var(--bin-other)" },
+    nguy_hai:{ name:"Rác nguy hại", c:"var(--bin-haz)" }
+  };
+  var ITEMS = [
+    { n:"Bã trà bồ công anh", b:"huu_co", r:"Bã lá là rác thực phẩm, phân hủy sinh học.", t:"Ủ phân hoặc vùi vào gốc cây." },
+    { n:"Túi lọc giấy đã dùng", b:"huu_co", r:"Giấy sợi thực vật phân hủy được nếu không có ghim kim loại.", t:"Gỡ ghim (nếu có) rồi bỏ cùng bã." },
+    { n:"Túi lọc lưới nylon", b:"con_lai", r:"Lưới nhựa không ủ phân được và khó tái chế.", t:"Cắt túi, đổ bã vào rác hữu cơ, túi bỏ rác còn lại." },
+    { n:"Túi tráng bạc đựng trà", b:"con_lai", r:"Màng nhôm ghép nhựa nhiều lớp, cơ sở tái chế không tách được.", t:"Gấp gọn, bỏ rác còn lại." },
+    { n:"Gói hút ẩm", b:"con_lai", r:"Hạt hút ẩm trong túi nhỏ, không tái chế.", t:"Không cho trẻ nhỏ cầm chơi." },
+    { n:"Hộp giấy đựng trà", b:"tai_che", r:"Giấy bìa sạch tái chế được.", t:"Bóc màng co nilon, gấp dẹt hộp." },
+    { n:"Ly nhựa trà sữa", b:"tai_che", r:"Nhựa PP hoặc PET tái chế được nếu sạch.", t:"Tráng sạch, tách nắp và ống hút." },
+    { n:"Chai nhựa PET", b:"tai_che", r:"Một trong những loại nhựa tái chế phổ biến nhất.", t:"Đổ hết nước, bóp dẹp." },
+    { n:"Vỏ trái cây", b:"huu_co", r:"Đây là rác thực phẩm.", t:"Ủ chung với bã trà." },
+    { n:"Pin đã dùng", b:"nguy_hai", r:"Chứa kim loại nặng, độc cho đất và nước.", t:"Gom lại, mang đến điểm thu hồi pin." }
+  ];
+  function wasteAdd(bin){
+    var k = dayKey(new Date()); var d = waste[k] || (waste[k] = {});
+    d[bin] = (d[bin]||0) + 1; store.set("andiep.waste", waste); renderWasteStats();
+  }
+  function renderWasteResult(o, src){
+    var b = BINS[o.b] || BINS.con_lai;
+    $("#wasteResult").innerHTML = '<div class="binres"><div class="lab">'+esc(src)+'</div><b>'+esc(o.n)+'</b>'+
+      '<span class="binchip"><i style="background:'+b.c+'"></i>'+esc(b.name)+'</span>'+
+      '<p class="small">'+esc(o.r)+'</p><p class="small"><b>Mẹo:</b> '+esc(o.t)+'</p></div>';
+  }
+  function wasteWeek(){
+    var tot = { huu_co:0, tai_che:0, con_lai:0, nguy_hai:0 };
+    for (var i=0;i<7;i++){ var d=new Date(); d.setDate(d.getDate()-i); var w = waste[dayKey(d)]; if (w) for (var k in tot) tot[k]+= (w[k]||0); }
+    tot.sum = tot.huu_co+tot.tai_che+tot.con_lai+tot.nguy_hai; return tot;
+  }
+  function renderWasteStats(){
+    var tot = wasteWeek(), sum = tot.sum, max = Math.max(1, tot.huu_co, tot.tai_che, tot.con_lai, tot.nguy_hai);
+    $("#wasteSummary").textContent = sum
+      ? "Đã phân loại "+sum+" món. "+num((tot.huu_co+tot.tai_che)/sum*100,0)+"% được ủ phân hoặc tái chế, không phải chôn lấp."
+      : "Chưa có món nào. Chọn thử một món phía trên để bắt đầu.";
+    $("#wasteBars").innerHTML = Object.keys(BINS).map(function(k){
+      return '<div class="binbar" title="'+esc(BINS[k].name)+': '+tot[k]+' món"><span class="binchip" style="font-size:12.5px;font-weight:500"><i style="background:'+BINS[k].c+'"></i>'+esc(BINS[k].name)+'</span>'+
+        '<div class="t"><i style="width:'+(tot[k]/max*100).toFixed(0)+'%;background:'+BINS[k].c+'"></i></div><b>'+tot[k]+'</b></div>';
+    }).join("");
+  }
+  $("#wasteTiles").innerHTML = ITEMS.map(function(it,i){ return '<button class="tile" type="button" data-item="'+i+'">'+esc(it.n)+'</button>'; }).join("");
+  $("#wasteReset").addEventListener("click", function(){ waste = {}; store.set("andiep.waste", waste); renderWasteStats(); renderChuan(); toast("Đã xóa thống kê"); });
+  $("#wasteFile").addEventListener("change", async function(){
+    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+    var s = await samplePromise; if (!s || !canImages) return;
+    $("#wasteResult").innerHTML = '<div class="binres"><span class="dots"><i></i><i></i><i></i></span><span class="small muted">AI đang nhìn ảnh…</span></div>';
+    try {
+      var j = await s.json('Ảnh chụp một món rác sinh hoạt ở Việt Nam. Hãy nhận diện và phân loại. Chỉ trả về một JSON: {"mon": "tên món ngắn gọn bằng tiếng Việt", "nhom": "huu_co" | "tai_che" | "con_lai" | "nguy_hai", "ly_do": "1 câu tiếng Việt", "meo": "1 câu cách xử lý trước khi bỏ"}. Phân nhóm theo Luật Bảo vệ môi trường 2020: rác thực phẩm/hữu cơ, rác tái chế, rác còn lại; rác nguy hại (pin, bóng đèn, hóa chất) thu gom riêng. Bã trà và túi lọc giấy là hữu cơ; túi lọc lưới nylon, túi tráng bạc, gói hút ẩm là rác còn lại; hộp giấy sạch là tái chế. Nếu ảnh không phải rác, đặt mon là "Không nhận ra", nhom là "con_lai", và meo nhắc chụp lại rõ hơn.', { images:[f], modelTier:"quick" });
+      var bin = BINS[j && j.nhom] ? j.nhom : "con_lai";
+      var o = { n: String(j.mon||"Món rác"), b: bin, r: String(j.ly_do||""), t: String(j.meo||"") };
+      renderWasteResult(o, "Kết quả AI từ ảnh của bạn"); if (o.n !== "Không nhận ra") wasteAdd(bin);
+    } catch(e){
+      $("#wasteResult").innerHTML = '<div class="binres"><p class="small">'+(e && e.code==="image_rejected" ? "Ảnh này không đọc được. Thử ảnh khác (JPG hoặc PNG)." : e && e.code==="rate_limited" ? "AI đang bận. Thử lại sau ít phút hoặc chọn nhanh bên trên." : "AI chưa phân loại được ảnh này. Chọn nhanh món tương tự bên trên nhé.")+'</p></div>';
+    }
+  });
+
+  /* ================= Kiểm tra gói trà ================= */
+  function setVisionUI(){
+    $("#labelPickLbl").hidden = !canImages;
+    $("#wastePhotoRow").hidden = !canImages;
+    $("#labelNote").textContent = canImages ? "Chụp thẳng mặt nhãn có phần thành phần và hướng dẫn, đủ sáng."
+      : BUILD === "apk" ? "Bản cài trên điện thoại chạy ngoại tuyến nên chưa gửi ảnh cho AI được. Bấm “Xem đọc nhãn mẫu”, hoặc chọn loài và khối lượng ở dưới."
+      : "Phiên này chưa gửi được ảnh cho AI. Bấm “Xem đọc nhãn mẫu”, hoặc chọn loài và khối lượng ở dưới.";
+  }
+  function n2(s){ return norm(String(s||"")); }
+  function auditLabel(j){
+    var out = [], sp = SPECIES[j.loai] ? j.loai : "unknown";
+    if (sp === "unknown") out.push({ c:"warn", h:"Loài", t:"Nhãn không ghi tên khoa học, chưa biết là Taraxacum hay Lactuca indica. An Diệp áp mức thận trọng chung." });
+    else out.push({ c:"ok", h:"Loài", t:SPECIES[sp].sci+": "+SPECIES[sp].note });
+    var ing = (j.thanh_phan||[]).map(n2).join(" ");
+    var hitA = ASTER.filter(function(a){ return (" "+ing+" ").indexOf(" "+a+" ")>=0; });
+    if (hitA.length) out.push({ c:"warn", h:"Thành phần", t:"Có "+(j.thanh_phan||[]).filter(function(x){ return hitA.some(function(a){ return (" "+n2(x)+" ").indexOf(" "+a+" ")>=0; }); }).join(", ")+": cũng thuộc họ Cúc như bồ công anh, người dị ứng họ Cúc cần tránh." });
+    var dt = n2(j.doi_tuong), age = (dt.match(/(\d+)\s*tuoi/)||[])[1];
+    if (/tre|moi doi tuong|em be/.test(dt) && (!age || +age < 12)) out.push({ c:"stop", h:"Đối tượng", t:"Nhãn ghi “"+j.doi_tuong+"”. EMA không khuyên dùng cho trẻ dưới 12 tuổi: An Diệp khóa lịch với hồ sơ dưới 12 tuổi." });
+    var ml = (String(j.cach_pha||"").match(/(\d{3})\s*(?:ml|mL)/g)||[]).map(function(x){ return parseInt(x,10); });
+    var mlMax = ml.length ? Math.max.apply(null, ml) : 0;
+    if (mlMax > 250) out.push({ c:"warn", h:"Cách pha", t:"Nhãn ghi “"+j.cach_pha+"”. Chuẩn An Diệp: 1 túi với 150–200 ml nước vừa sôi, theo tỉ lệ 1–5 g trong 150 ml của EMA. Đun ít nước hơn còn giảm khoảng 39% CO₂ mỗi tách." });
+    var g = +j.khoi_luong_tui || tea.gram, cap = Math.max(1, Math.min(3, Math.floor(9.99/g)));
+    out.push({ c:"ok", h:"Liều", t:gtxt(g)+" mỗi túi: tối đa "+cap+" túi mỗi ngày ("+gtxt(g*cap)+"), dưới ngưỡng 10 g." });
+    if (!j.gioi_han_ngay) out.push({ c:"warn", h:"Giờ uống", t:"Nhãn không ghi giới hạn mỗi ngày và giờ uống. An Diệp thêm: tách cuối trước giờ ngủ ít nhất 5 tiếng vì trà lợi tiểu." });
+    return { sp:sp, g:g, finds:out };
+  }
+  function renderAudit(j, src){
+    var a = auditLabel(j), fixes = a.finds.filter(function(f){ return f.c!=="ok"; }).length;
+    var CH = { ok:"Đạt", warn:"Đã chỉnh", stop:"Chặn" };
+    $("#labelResult").innerHTML = '<div class="result"><span class="badge-sim">'+esc(src)+'</span>'+
+      '<span class="verdict ok">Đã áp chuẩn cho gói trà này</span>'+
+      '<dl class="kv"><dt>Tên trên nhãn</dt><dd>'+esc(j.ten_tren_nhan||tea.name)+'</dd><dt>Mỗi túi</dt><dd>'+gtxt(a.g)+(j.so_tui?' · '+j.so_tui+' túi':'')+'</dd>'+
+      '<dt>Thành phần</dt><dd>'+esc((j.thanh_phan||[]).join(", ")||"Không rõ")+'</dd></dl>'+
+      '<p class="small"><b>'+fixes+' điểm trên nhãn được An Diệp chuẩn hoá lại:</b></p>'+
+      '<ul class="finds">'+a.finds.map(function(f){ return '<li><span class="chip '+f.c+'">'+CH[f.c]+'</span><span><b>'+esc(f.h)+':</b> '+esc(f.t)+'</span></li>'; }).join("")+'</ul></div>';
+    tea.species = a.sp; tea.gram = a.g; tea.ingredients = j.thanh_phan || tea.ingredients; tea.name = j.ten_tren_nhan || tea.name; tea.read = true;
+    if (j.so_tui) { tea.size = +j.so_tui; box.size = +j.so_tui; save(); }
+    saveTea(); renderTeaSeg(); renderAll();
+  }
+  var DEMO_LABEL = { loai:"unknown", ten_tren_nhan:"Trà bồ công anh túi lọc", khoi_luong_tui:3, so_tui:30, thanh_phan:["bồ công anh","hoa nhài","cỏ ngọt"],
+    doi_tuong:"Mọi đối tượng, trẻ em từ 2 tuổi trở lên", cach_pha:"1 túi với 350 ml đến 500 ml nước trên 85°C, sau 5 phút", gioi_han_ngay:"" };
+  $("#labelDemo").addEventListener("click", async function(){
+    var sb = $("#scanbox"); sb.classList.add("scanning"); $("#labelResult").innerHTML = "";
+    await wait(1800); sb.classList.remove("scanning");
+    renderAudit(DEMO_LABEL, "Đọc nhãn mẫu: gói trà thử nghiệm của nhóm");
+  });
+  $("#labelFile").addEventListener("change", async function(){
+    var f = this.files && this.files[0]; this.value = ""; if (!f) return;
+    var sb = $("#scanbox"), url = URL.createObjectURL(f);
+    $("#vfImg").innerHTML = '<img alt="Ảnh nhãn bạn vừa chọn" src="'+url+'">';
+    sb.classList.add("scanning"); $("#labelResult").innerHTML = "";
+    var s = await samplePromise;
+    try {
+      if (!s || !canImages) throw { code:"images_unavailable" };
+      var j = await s.json('Ảnh chụp nhãn một gói trà túi lọc. Đọc chữ trên nhãn và chỉ trả về một JSON: {"la_tra_bo_cong_anh": true|false, "ten_tren_nhan": "tên sản phẩm, bỏ tên thương hiệu", "loai": "taraxacum" nếu nhãn ghi Taraxacum officinale | "mongolicum" nếu ghi Taraxacum mongolicum | "lactuca" nếu ghi Lactuca indica | "unknown" nếu không ghi tên khoa học, "khoi_luong_tui": số gam mỗi túi hoặc null, "so_tui": số túi hoặc null, "thanh_phan": [các thành phần bằng tiếng Việt], "doi_tuong": "câu về đối tượng dùng trên nhãn hoặc chuỗi rỗng", "cach_pha": "câu hướng dẫn pha trên nhãn hoặc chuỗi rỗng", "gioi_han_ngay": "câu về số túi tối đa mỗi ngày nếu có, hoặc chuỗi rỗng"}. Không đoán loài khi nhãn không ghi tên khoa học. Không bịa nội dung không có trên nhãn.', { images:[f], modelTier:"quick" });
+      if (!j || j.la_tra_bo_cong_anh === false) $("#labelResult").innerHTML = '<div class="result"><p class="small">Ảnh này có vẻ không phải nhãn trà bồ công anh. Bạn chụp lại mặt có thành phần và hướng dẫn nhé.</p></div>';
+      else renderAudit(j, "Kết quả AI đọc từ ảnh nhãn của bạn");
+    } catch(e){
+      $("#labelResult").innerHTML = '<div class="result"><p class="small">'+(e && e.code==="image_rejected" ? "Ảnh này không đọc được. Thử ảnh JPG hoặc PNG khác." : e && e.code==="rate_limited" ? "AI đang bận. Thử lại sau ít phút." : "AI chưa đọc được nhãn này. Bạn chọn loài và khối lượng ở dưới, hoặc xem đọc nhãn mẫu.")+'</p></div>';
+    } finally { sb.classList.remove("scanning"); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); }
+  });
+  function renderTeaSeg(){
+    $('[data-tea="species"]').innerHTML = Object.keys(SPECIES).map(function(k){ return '<button type="button" data-v="'+k+'" aria-pressed="'+(tea.species===k)+'">'+(k==="unknown" ? "Nhãn không ghi" : "<i>"+esc(SPECIES[k].sci)+"</i>")+'</button>'; }).join("");
+    $('[data-tea="gram"]').innerHTML = [2,2.5,3,4,5].map(function(g){ return '<button type="button" data-v="'+g+'" aria-pressed="'+(tea.gram===g)+'">'+gtxt(g)+'</button>'; }).join("");
+  }
+  $$("[data-tea]").forEach(function(s){ s.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]"); if (!b) return;
+    if (s.dataset.tea === "species") tea.species = b.dataset.v; else tea.gram = +b.dataset.v;
+    saveTea(); renderTeaSeg(); renderAll(); toast("Đã cập nhật chuẩn theo gói trà");
+  }); });
+
+  /* ================= Trang chủ ================= */
+  var QS = [
+    "Mỗi ngày uống mấy túi là đủ?",
+    "Đang uống thuốc huyết áp thì sao?",
+    "Uống buổi tối được không?",
+    "Bồ công anh nào mới đúng loài?",
+    "Pha thế nào cho chuẩn?",
+    "Trẻ em uống được không?",
+    "Rễ bồ công anh chữa ung thư à?",
+    "Một tách trà thải bao nhiêu CO₂?",
+    "Túi trà dùng xong bỏ đâu?"
+  ];
+  function renderTea(){
+    var sp = SPECIES[tea.species] || SPECIES.unknown;
+    $("#teaName").textContent = tea.name;
+    $("#teaSub").textContent = gtxt(tea.gram)+"/túi · "+(sp.known ? sp.sci : "chưa rõ loài");
+    var cap = maxCups();
+    $("#teaSpec").innerHTML = '<div class="spec"><b>'+gtxt(tea.gram).replace(" g","")+' g</b><span>lá mỗi túi</span></div>'+
+      '<div class="spec"><b>150–200</b><span>ml nước sôi</span></div><div class="spec"><b>5–10′</b><span>thời gian hãm</span></div>'+
+      '<div class="spec"><b>'+cap+' túi</b><span>tối đa mỗi ngày</span></div>';
+  }
+  function renderHome(){
+    renderTea();
+    var plan = buildPlan(profile), done = todayLog().length, el = $("#todayCard");
+    if (plan.locked){
+      el.innerHTML = '<div class="nx" style="grid-column:1/-1"><div class="lab">Lịch hôm nay</div><div class="t">An Diệp tạm chưa lên lịch</div><p>'+esc(plan.reason)+'</p></div>'+
+        '<div class="actions"><button class="btn btn-acc" type="button" data-ask="Vì sao mình chưa nên uống trà bồ công anh?">Hỏi An Diệp</button><button class="btn btn-ghost-light" type="button" data-open-profile>Sửa hồ sơ</button></div>';
+      return;
+    }
+    var n = nextSlot(plan), cells = "";
+    for (var i=0;i<plan.cups;i++) cells += '<i class="'+(i<done?'on':'')+'"></i>';
+    el.innerHTML =
+      '<div><div class="lab">Hôm nay</div><div class="big">'+done+'<small>/'+plan.cups+'</small></div><div class="lab" style="margin-top:6px">túi đã uống</div></div>'+
+      '<div class="nx"><div class="lab">'+(n?'Tách tiếp theo':'Đã xong lịch')+'</div>'+
+      (n ? '<div class="t">'+n.t+' · '+esc(n.title)+'</div><p>'+esc(n.why)+'</p>' : '<div class="t">Uống đủ nước lọc nữa nhé, '+esc(nameOf())+'.</div>')+
+      '<p>Tách cuối trước '+plan.cutoff+'.</p></div>'+
+      '<div class="cells" aria-hidden="true">'+cells+'</div>'+
+      '<div class="actions"><button class="btn btn-acc" type="button" data-brew>Pha một tách</button><button class="btn btn-ghost-light" type="button" data-go="chuan">Xem 5 chuẩn</button></div>';
+  }
+
+  /* ================= Lịch ================= */
+  function renderPlan(){
+    var plan = buildPlan(profile), today = new Date(), log = todayLog();
+    var h = '<section class="sec g"><div class="head" style="margin-bottom:0"><span class="lab">Lịch uống của '+esc(nameOf())+'</span><button class="linkbtn" type="button" data-open-profile>Sửa hồ sơ</button></div>'+
+            '<div class="datehead" style="margin-top:6px"><h2 class="h" style="font-size:26px">'+dLabel(today)+'</h2><div class="count">'+log.length+(plan.locked?'':'/'+plan.cups)+' TÚI</div></div>';
+    if (plan.locked){
+      h += '<div class="locked"><b>An Diệp tạm chưa lên lịch cho bạn</b><p class="small">'+esc(plan.reason)+'</p>'+
+           '<div class="row2"><button class="btn btn-pri" type="button" data-ask="Vì sao mình chưa nên uống trà bồ công anh?">Hỏi An Diệp</button><button class="btn btn-out" type="button" data-open-profile>Sửa hồ sơ</button></div></div>';
+    } else {
+      var notes = plan.notes.concat(["Giờ ngủ "+profile.bed+": tách cuối trước "+plan.cutoff+", vì trà bồ công anh lợi tiểu."]);
+      h += '<div class="notes">'+notes.map(function(n){ return '<div class="note-line">'+esc(n)+'</div>'; }).join("")+'</div>';
+      h += '<div class="timeline">';
+      plan.slots.forEach(function(s){
+        var done = log.some(function(e){ return e.slot===s.t; });
+        h += '<div class="slot'+(done?' done':'')+'"><div class="time">'+s.t+'</div>'+
+             '<div class="body"><b>'+esc(s.title)+'</b><p>'+esc(s.why)+' '+esc(plan.brew)+'.</p></div>'+
+             '<button class="check" type="button" data-slot="'+s.t+'" aria-pressed="'+done+'" aria-label="Đánh dấu đã uống lúc '+s.t+'"><svg><use href="#ic-check"/></svg></button></div>';
+      });
+      var extra = log.filter(function(e){ return !e.slot; });
+      if (extra.length) h += '<p class="small muted" style="padding-top:8px">Tách thêm lúc '+extra.map(function(e){return e.t;}).join(", ")+'.</p>';
+      h += '</div>';
+    }
+    h += '</section>';
+    h += '<section class="sec g"><div class="head"><h2 class="h">7 ngày gần nhất</h2><span class="lab">Số túi mỗi ngày</span></div><div class="week">';
+    for (var i=6;i>=0;i--){
+      var d = new Date(); d.setDate(d.getDate()-i);
+      var c = (logs[dayKey(d)]||[]).length;
+      h += '<div class="day'+(i===0?' today-col':'')+'" title="'+dLabel(d)+': '+c+' túi"><div class="cups">';
+      for (var j=0;j<3;j++) h += '<i class="'+(j<c?'on':'')+'"></i>';
+      h += '</div>'+WDS[d.getDay()]+'</div>';
+    }
+    h += '</div></section>';
+    var r = runOutDate(plan);
+    h += '<section class="sec g"><div class="head"><h2 class="h">Gói đang dùng</h2><span class="lab">Gói '+box.size+' túi</span></div>'+
+         '<div class="boxrow"><div><span class="stat">'+box.remaining+'</span> <span class="muted">túi còn lại</span></div>'+
+         '<button class="btn btn-out" type="button" id="btnNewPack">Mở gói mới</button></div>'+
+         '<div class="bar"><i style="width:'+Math.min(100, Math.round(box.remaining/Math.max(1,box.size)*100))+'%"></i></div>'+
+         (r ? '<p class="small muted" style="margin-top:8px">Với '+plan.cups+' túi/ngày, gói đủ dùng đến khoảng '+dLabel(r.date)+'. An Diệp nhắc mua thêm trước 2 ngày; gói mới thì bấm Kiểm tra nhãn để AI đọc lại.</p>' : '')+
+         '</section>';
+    $("#planScroll").innerHTML = h;
+  }
+
+  /* ================= 5 chuẩn ================= */
+  function chuanState(){
+    var plan = buildPlan(profile), log = todayLog(), sp = SPECIES[tea.species] || SPECIES.unknown, f = new Set(profile.flags||[]);
+    var late = !plan.locked && log.some(function(e){ return toMin(e.t) > toMin(plan.cutoff) && toMin(e.t) > 12*60; });
+    var wk = wasteWeek(), cap = maxCups();
+    return [
+      { h:"Đúng loài", c: sp.known ? "ok" : "warn", chip: sp.known ? "Đã rõ loài" : "Thận trọng",
+        t: sp.known ? sp.name+" ("+sp.sci+"). "+sp.note : sp.note, src:"Đỗ Tất Lợi; EMA 2009, 2021", act:'<button class="linkbtn" type="button" data-label>Kiểm tra gói trà</button>' },
+      { h:"Đúng người", c: plan.locked ? "stop" : f.has("meds") ? "warn" : "ok", chip: plan.locked ? "Tạm khóa lịch" : f.has("meds") ? "Hỏi bác sĩ" : "Phù hợp",
+        t: plan.locked ? plan.reason : f.has("meds") ? "Đang dùng thuốc: hỏi bác sĩ trước, tối đa 1 túi/ngày, cách giờ thuốc 2 tiếng." : "Hồ sơ không có lưu ý nào cần tránh trong 6 nhóm An Diệp sàng lọc.", src:"EMA 2009, 2021; NCCIH 2024", act:'<button class="linkbtn" type="button" data-open-profile>Sửa hồ sơ</button>' },
+      { h:"Đúng liều", c: plan.locked ? "stop" : log.length > cap ? "warn" : "ok", chip: plan.locked ? "Chưa uống" : log.length+"/"+plan.cups+" túi",
+        t: "1 túi "+gtxt(tea.gram)+" với 150–200 ml nước vừa sôi, hãm 5–10 phút. Tối đa "+cap+" túi mỗi ngày ("+gtxt(tea.gram*cap)+")"+(log.length > cap ? ". Hôm nay đã vượt." : "."), src:"EMA 2021; Health Canada 2025", act:'<button class="linkbtn" type="button" data-brew>Pha một tách</button>' },
+      { h:"Đúng lúc", c: plan.locked ? "stop" : late ? "warn" : "ok", chip: plan.locked ? "Chưa có lịch" : "Trước "+plan.cutoff,
+        t: plan.locked ? "Chưa lên lịch vì hồ sơ có lưu ý sức khỏe." : "Lịch tự tính theo giờ ngủ "+profile.bed+": tách cuối trước "+plan.cutoff+", vì số lần đi tiểu tăng trong khoảng 5 giờ sau khi uống."+(late ? " Hôm nay có tách uống muộn." : ""), src:"Clare và cs. 2009", act:'<button class="linkbtn" type="button" data-go="lich">Xem lịch</button>' },
+      { h:"Đúng thùng", c: wk.sum ? "ok" : "warn", chip: wk.sum ? wk.sum+" món / 7 ngày" : "Chưa ghi",
+        t: wk.sum ? "Đã phân loại "+wk.sum+" món trong 7 ngày, "+num((wk.huu_co+wk.tai_che)/wk.sum*100,0)+"% được ủ phân hoặc tái chế." : "Chưa phân loại món rác nào. Bã trà là rác hữu cơ, túi tráng bạc là rác còn lại, hộp giấy là rác tái chế.", src:"Luật BVMT 2020; NĐ 45/2022", act:'<button class="linkbtn" type="button" data-go="xanh" data-anchor="phan-loai">Phân loại rác</button>' }
+    ];
+  }
+  function renderChuan(){
+    var st = chuanState(), ok = st.filter(function(s){ return s.c==="ok"; }).length;
+    var h = '<section class="sec g"><div class="scorebox"><div><div class="lab">Hôm nay</div><div class="big">'+ok+'<small>/5</small></div></div>'+
+      '<div><div class="lab">chuẩn đã đạt</div><p>'+esc(dLabel(new Date()))+' · '+esc(tea.name)+', '+gtxt(tea.gram)+'/túi. Mỗi chuẩn có nguồn bên dưới; AI chỉ làm theo bộ chuẩn này.</p></div></div></section>';
+    h += '<section class="sec g"><div class="head"><h2 class="h">5 chuẩn cho mỗi tách trà</h2><span class="lab">Tự cập nhật</span></div><div class="stdlist">';
+    st.forEach(function(s, i){
+      h += '<div class="std s-'+s.c+'"><div class="no">'+(i+1)+'</div><div class="top"><b>'+s.h+'</b><span class="chip '+s.c+'">'+esc(s.chip)+'</span></div>'+
+        '<p>'+esc(s.t)+'</p><div class="src">Căn cứ: '+esc(s.src)+'</div><div class="act">'+s.act+'</div></div>';
+    });
+    h += '</div></section>';
+    h += '<section class="sec g"><div class="head"><h2 class="h">Nguồn của bộ chuẩn</h2></div><div class="srclist">'+
+      '<span>a) EMA/HMPC (2009). Chuyên luận Taraxacum officinale, lá.</span><span>b) EMA/HMPC (2021). Chuyên luận Taraxacum officinale, rễ.</span>'+
+      '<span>c) Health Canada (2025). Chuyên luận Dandelion – Taraxacum officinale.</span><span>d) Clare B. A. và cs. (2009). J Altern Complement Med 15(8), 929–934.</span>'+
+      '<span>e) NCCIH (2024). Dandelion: Usefulness and Safety.</span><span>f) Đỗ Tất Lợi. Những cây thuốc và vị thuốc Việt Nam, mục Bồ công anh.</span>'+
+      '<span>g) Luật Bảo vệ môi trường 72/2020/QH14; Nghị định 45/2022/NĐ-CP.</span></div></section>';
+    h += '<p class="foot g">Bản demo dự án sinh viên. Thông tin chỉ để tham khảo, không thay thế tư vấn của bác sĩ.</p>';
+    $("#chuanScroll").innerHTML = h;
+  }
+
+  function renderAvatar(){ $("#btnProfile").textContent = (nameOf().charAt(0) || "B").toUpperCase(); }
+  function renderAll(){ renderAvatar(); renderHome(); renderPlan(); renderChuan(); renderLCA(); }
+
+  /* ================= Điều hướng ================= */
+  var VIEWS = ["trang-chu","tro-ly","lich","xanh","chuan"];
+  function show(v, init){
+    if (VIEWS.indexOf(v)<0) v = "trang-chu";
+    VIEWS.forEach(function(x){ $("#view-"+x).hidden = (x!==v); });
+    $$(".tab").forEach(function(t){ if (t.dataset.view===v) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); });
+    if (v==="lich") renderPlan();
+    if (v==="chuan") renderChuan();
+    if (v==="xanh") renderLCA();
+    if (v==="tro-ly") setTimeout(function(){ var m=$("#msgs"); m.scrollTop=m.scrollHeight; }, 0);
+    if (!init && location.hash !== "#"+v) location.hash = v;
+  }
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+
+  /* ================= Tấm trượt ================= */
+  var lastFocus = null;
+  function openSheet(id){ lastFocus = document.activeElement; var s=$(id); s.hidden=false; var f=s.querySelector(".x"); if (f) f.focus(); }
+  function closeSheet(s){ s.hidden=true; if (s.id==="sheetBrew") stopBrew(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function closeAll(){ $$(".sheet").forEach(function(s){ if(!s.hidden) closeSheet(s); }); }
+  $$(".sheet").forEach(function(s){ s.addEventListener("click", function(e){ if (e.target===s || e.target.closest("[data-close]")) closeSheet(s); }); });
+  document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeAll(); });
+  function openLabel(){ renderTeaSeg(); setVisionUI(); openSheet("#sheetLabel"); }
+
+  /* ================= Hồ sơ ================= */
+  $("#pfFlags").innerHTML = FLAGS.map(function(f){ return '<label class="opt warnopt"><input type="checkbox" id="f-'+f.k+'"><span>'+esc(f.t)+'</span></label>'; }).join("");
+  var GOALS = ["refresh","digest","appetite","heat"];
+  function fillProfile(p){
+    $("#pfName").value = p.name || "";
+    GOALS.forEach(function(k){ $("#g-"+k).checked = (p.goals||[]).indexOf(k)>=0; });
+    FLAGS.forEach(function(f){ $("#f-"+f.k).checked = (p.flags||[]).indexOf(f.k)>=0; });
+    var c = $("#c"+(p.cups||2)); if (c) c.checked = true;
+    $("#pfBed").value = p.bed || "23:00"; $("#pfBox").value = box.remaining;
+    $("#pfSampleNote").hidden = !p.sample;
+  }
+  function openProfile(){ fillProfile(profile); openSheet("#sheetProfile"); }
+  $("#profileForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var cupsEl = document.querySelector('input[name="pfCups"]:checked');
+    profile = {
+      name: $("#pfName").value.trim() || "bạn",
+      goals: GOALS.filter(function(k){ return $("#g-"+k).checked; }),
+      flags: FLAGS.map(function(f){ return f.k; }).filter(function(k){ return $("#f-"+k).checked; }),
+      cups: cupsEl ? +cupsEl.value : 2, bed: $("#pfBed").value, sample:false
+    };
+    var b = parseInt($("#pfBox").value,10); if (!isNaN(b)) box.remaining = Math.max(0, Math.min(60, b));
+    store.set("andiep.profile", profile); save();
+    closeSheet($("#sheetProfile")); renderAll();
+    var plan = buildPlan(profile);
+    botSay(plan.locked
+      ? "Mình đã cập nhật hồ sơ của "+nameOf()+". Với lưu ý sức khỏe bạn chọn, mình tạm chưa lên lịch uống. "+plan.reason
+      : "Mình đã cập nhật hồ sơ của "+nameOf()+". Lịch mới hôm nay có "+plan.cups+" tách: "+plan.slots.map(function(s){return s.t+" ("+s.title.toLowerCase()+")";}).join(", ")+". Tách cuối trước "+plan.cutoff+".");
+    toast("Đã lưu hồ sơ");
+  });
+  $("#pfReset").addEventListener("click", function(){ fillProfile(SAMPLE); });
+
+  /* ================= Pha trà + thở hộp ================= */
+  var brew = { dur:420, left:420, running:false, speed:1, last:0, raf:0, audio:null };
+  var PALE = [236,230,190], AMBER = [168,112,40];
+  function mix(t){ t = Math.pow(Math.max(0,Math.min(1,t)), .75); return "rgb("+PALE.map(function(a,i){ return Math.round(a+(AMBER[i]-a)*t); }).join(",")+")"; }
+  function drawBrew(){
+    var p = 1 - brew.left/brew.dur;
+    $("#liquid").setAttribute("fill", mix(p));
+    $("#brewBar").style.width = (p*100).toFixed(1)+"%";
+    var s = Math.ceil(brew.left); $("#clock").textContent = pad(Math.floor(s/60))+":"+pad(s%60);
+  }
+  function tick(ts){
+    if (!brew.running) return;
+    if (brew.last) brew.left -= (ts-brew.last)/1000*brew.speed;
+    brew.last = ts;
+    if (brew.left <= 0){ brew.left = 0; drawBrew(); finishBrew(); return; }
+    drawBrew(); brew.raf = requestAnimationFrame(tick);
+  }
+  var breath = { timer:0, cycles:0 };
+  var PHASES = [ { k:"in", t:"Hít vào" }, { k:"hold1", t:"Giữ" }, { k:"out", t:"Thở ra" }, { k:"hold2", t:"Giữ" } ];
+  function breathStep(i){
+    var ph = PHASES[i % 4], bx = $("#boxb");
+    bx.dataset.phase = ph.k;
+    $("#orbTxt").textContent = ph.t;
+    if (i > 0 && i % 4 === 0) breath.cycles++;
+    $("#breathTxt").textContent = breath.cycles ? "Đã thở chậm "+breath.cycles+" vòng. Thả lỏng vai, để tâm trí nghỉ ngơi." : "Hít vào 4 giây, giữ 4 giây, thở ra 4 giây, giữ 4 giây.";
+    breath.timer = setTimeout(function(){ breathStep(i+1); }, 4000);
+  }
+  function startBreath(){ clearTimeout(breath.timer); var bx=$("#boxb"); bx.classList.remove("run"); void bx.offsetWidth; bx.classList.add("run"); breathStep(0); }
+  function stopBreath(){ clearTimeout(breath.timer); var bx=$("#boxb"); bx.classList.remove("run"); bx.dataset.phase = "hold2"; $("#orbTxt").textContent = "Nghỉ"; }
+  function startBrew(){
+    if (brew.left<=0) resetBrew();
+    brew.running = true; brew.last = 0; $("#cupwrap").classList.add("brewing");
+    $("#brewStart").textContent = "Tạm dừng";
+    try { if (!brew.audio) brew.audio = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){}
+    brew.raf = requestAnimationFrame(tick); startBreath();
+  }
+  function stopBrew(){ brew.running=false; cancelAnimationFrame(brew.raf); $("#cupwrap").classList.remove("brewing"); stopBreath(); $("#brewStart").textContent = brew.left<brew.dur && brew.left>0 ? "Tiếp tục" : "Bắt đầu hãm"; }
+  function resetBrew(){ stopBrew(); brew.left = brew.dur; brew.speed = 1; breath.cycles = 0; $("#brewFast").setAttribute("aria-pressed","false"); $("#brewFast").textContent="Tua nhanh ×10"; $("#brewDone").hidden = true; $("#brewStart").textContent="Bắt đầu hãm"; $("#orbTxt").textContent="Sẵn sàng"; drawBrew(); }
+  function finishBrew(){
+    stopBrew(); $("#brewStart").textContent = "Hãm lại từ đầu"; $("#brewDone").hidden = false;
+    try { var a = brew.audio; if (a){ [0,0.25].forEach(function(off){ var o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; g.gain.setValueAtTime(.0001,a.currentTime+off); g.gain.exponentialRampToValueAtTime(.2,a.currentTime+off+.02); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+off+.2); o.connect(g).connect(a.destination); o.start(a.currentTime+off); o.stop(a.currentTime+off+.22); }); } } catch(e){}
+    if (BUILD !== "apk") { try { if (navigator.vibrate) navigator.vibrate([120,80,120]); } catch(e){} }
+  }
+  $("#strength").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sec]"); if (!b) return;
+    $$("#strength button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    brew.dur = +b.dataset.sec; resetBrew();
+  });
+  $("#brewStart").addEventListener("click", function(){ brew.running ? stopBrew() : startBrew(); });
+  $("#brewFast").addEventListener("click", function(){
+    brew.speed = brew.speed===1 ? 10 : 1;
+    this.setAttribute("aria-pressed", String(brew.speed!==1));
+    this.textContent = brew.speed===1 ? "Tua nhanh ×10" : "Tốc độ thường";
+    if (!brew.running && brew.left>0) startBrew();
+  });
+  $("#brewLog").addEventListener("click", function(){ logNext(); closeSheet($("#sheetBrew")); renderAll(); toast("Đã ghi 1 tách vào lịch hôm nay"); });
+  function openBrew(){
+    var stomach = (profile.flags||[]).indexOf("stomach")>=0, want = stomach ? 300 : 420;
+    $("#brewInfo").textContent = "1 túi "+gtxt(tea.gram)+" · "+(stomach ? "200 ml" : "150–200 ml")+" nước vừa sôi · đậy nắp khi hãm.";
+    brew.dur = want; $$("#strength button").forEach(function(x){ x.setAttribute("aria-pressed", String(+x.dataset.sec===want)); });
+    resetBrew(); openSheet("#sheetBrew");
+  }
+
+  /* ================= Chatbot An Diệp ================= */
+  function norm(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+  function has(t, list){ return list.some(function(k){ return (" "+t+" ").indexOf(" "+k+" ") >= 0; }); }
+  function planSentence(plan){
+    if (plan.locked) return plan.reason;
+    return "Hôm nay mình gợi ý "+plan.cups+" tách: "+plan.slots.map(function(s){ return s.t+" "+s.title.toLowerCase(); }).join(", ")+". Mỗi tách "+plan.brew+". Tách cuối trước "+plan.cutoff+" vì trà lợi tiểu.";
+  }
+  function lcaSentence(){
+    var r = lcaCompute(lca), tips = lcaAdvice(lca);
+    return "Với lựa chọn hiện tại trong tab Xanh, một tách thải khoảng "+num(r.total,1)+" g CO₂e. Khâu nhiều nhất là "+r.hot.name.toLowerCase()+" ("+num(r.hot.v/r.total*100,0)+"%)."+(tips.length ? " Cách giảm nhiều nhất: "+tips[0].text.charAt(0).toLowerCase()+tips[0].text.slice(1)+" Giảm khoảng "+num(tips[0].save,1)+" g mỗi tách." : " Bạn đang ở mức thấp nhất của mô hình rồi.");
+  }
+  function offline(q){
+    var t = norm(q), n = nameOf(), plan = buildPlan(profile), done = todayLog().length, sp = SPECIES[tea.species] || SPECIES.unknown, cap = maxCups();
+    if (has(t,["tu tu","muon chet","khong muon song","tu hai","ket thuc cuoc doi"])) return "Mình rất tiếc vì "+n+" đang thấy nặng nề như vậy. Bạn không phải một mình đối mặt chuyện này. Hãy gọi ngay cho người thân, bạn bè tin cậy, hoặc gọi 115 nếu thấy mình không an toàn. Nói chuyện với chuyên gia tâm lý cũng giúp được nhiều.";
+    if (has(t,["dau nguc","kho tho","ngat","co giat","tuc nguc","sung moi","sung mat"])) return "Đây có thể là dấu hiệu cấp cứu. "+n+" hãy gọi 115 hoặc đến cơ sở y tế gần nhất ngay. Mình không thể hỗ trợ tình huống này qua tin nhắn.";
+    if (has(t,["bau","mang thai","cho con bu","thai ky","co thai"])) return "Chuyên luận của Cơ quan Dược phẩm châu Âu (EMA) không khuyên dùng bồ công anh khi mang thai hay cho con bú, vì chưa đủ dữ liệu an toàn. Mình khuyên "+n+" hỏi bác sĩ sản khoa trước. Nếu bạn đánh dấu điều này trong hồ sơ, mình sẽ tạm không lên lịch uống.";
+    if (has(t,["di ung","ngua","noi man","me day","ho cuc","co ngot"])) return "Bồ công anh thuộc họ Cúc, cùng họ với hoa cúc, vạn thọ và cỏ ngọt. EMA chống chỉ định cho người dị ứng cây họ Cúc. Gói trà này còn có "+tea.ingredients.join(", ")+". Nếu thấy ngứa, nổi mẩn, sưng môi sau khi uống, "+n+" ngừng ngay và đi khám; nếu khó thở thì gọi 115.";
+    if (has(t,["tre em","tre con","con nho","em be","cho be","tre nho","may tuoi"])) return "EMA không khuyên dùng bồ công anh cho trẻ dưới 12 tuổi vì thiếu dữ liệu an toàn, dù có nhãn trà ghi dùng được cho trẻ từ 2 tuổi. An Diệp làm theo mức an toàn hơn: không lên lịch cho người dưới 12 tuổi. "+n+" hãy hỏi bác sĩ nhi trước khi cho bé uống.";
+    if (has(t,["ung thu","khoi u","chua benh","chua khoi","tri benh","dieu tri","chua duoc","tri duoc","khoi benh","thai doc","giai doc gan","mat gan"])) return "Mình không nói trà chữa được bệnh. Tin “rễ bồ công anh diệt 98% tế bào ung thư trong 48 giờ” đến từ thí nghiệm trên đĩa nuôi cấy tế bào; đến nay chưa có thử nghiệm nào trên người chứng minh điều đó (PolitiFact, 2021). Viện Y tế Hoa Kỳ (NCCIH) cũng nói chưa có bằng chứng thuyết phục cho việc dùng bồ công anh điều trị bất kỳ bệnh nào. Nếu "+n+" đang có bệnh, hãy theo hướng dẫn của bác sĩ.";
+    if (has(t,["tieu duong","duong huyet","dai thao duong","benh than","suy than","suy tim","kali"])) return "EMA khuyên người suy thận, suy tim hoặc tiểu đường tránh dùng lá bồ công anh, vì có thể làm tăng kali máu. Bồ công anh cũng có thể cộng thêm tác dụng hạ đường huyết của thuốc tiểu đường. Nếu "+n+" thuộc nhóm này:\na) Hỏi bác sĩ điều trị trước khi uống.\nb) Không giảm hay ngưng thuốc vì đã uống trà.\nc) Đánh dấu trong hồ sơ để mình tạm khóa lịch.";
+    if (has(t,["gan","soi mat","tui mat","tac mat","duong mat"])) return "Bồ công anh kích thích tiết mật, nên EMA không khuyên dùng khi có sỏi mật, tắc mật, viêm đường mật hoặc bệnh gan. "+n+" hãy hỏi bác sĩ trước. Nếu đánh dấu điều này trong hồ sơ, mình sẽ tạm không lên lịch.";
+    if (has(t,["huyet ap","tim mach","benh tim","thuoc","uong thuoc","loi tieu","lithium","chong dong"])) return "Nhiều thuốc huyết áp là thuốc lợi tiểu, mà bồ công anh cũng lợi tiểu nên tác dụng có thể cộng thêm. Với "+n+":\na) Không ngưng hay giảm thuốc để thay bằng trà.\nb) Hỏi bác sĩ hoặc dược sĩ trước khi uống đều đặn, nhất là khi dùng thuốc lợi tiểu, tiểu đường, chống đông hoặc lithium.\nc) Nếu được đồng ý, uống tối đa 1 túi/ngày, cách giờ thuốc ít nhất 2 tiếng.";
+    if (has(t,["cang thang","stress","lo au","met moi","ap luc","buon","thien","tho","hit tho","roi"])) return "Thử cách này nhé "+n+": bấm \"Pha trà, thư giãn\" ở trang Hôm nay. Trong 7 phút chờ trà ngấm, thở theo nhịp hộp: hít vào 4 giây, giữ 4 giây, thở ra 4 giây, giữ 4 giây. Nếu căng thẳng kéo dài nhiều tuần, ảnh hưởng ăn ngủ, hãy chia sẻ với người thân hoặc chuyên gia tâm lý.";
+    if (has(t,["ngu","mat ngu","kho ngu","buoi toi","ban dem","toi","dem","di tieu","tieu dem"])) return "Trà bồ công anh không có caffeine nên không làm tỉnh ngủ, nhưng nó lợi tiểu: một nghiên cứu trên 17 người thấy số lần đi tiểu tăng trong khoảng 5 giờ sau khi uống (Clare và cs., 2009). Vì vậy mình đặt tách cuối trước giờ ngủ ít nhất 5 tiếng"+(plan.locked ? "." : ", với giờ ngủ "+profile.bed+" của "+n+" là trước "+plan.cutoff+".")+" Tiểu buốt, sốt hoặc tiểu ra máu thì nên đi khám.";
+    if (has(t,["tieu hoa","da day","dau bung","day bung","day hoi","kho tieu","cham tieu","an ngon","bao tu","o nong","chan an"])) return "EMA công nhận bồ công anh được dùng theo truyền thống khi đầy bụng, chậm tiêu nhẹ và ăn kém ngon. Để dễ chịu:\na) Muốn ăn ngon miệng hơn: uống trước bữa 30 phút.\nb) Dạ dày nhạy cảm: uống sau ăn, pha nhạt 200 ml, hãm 5 phút.\nc) Ợ nóng, đau bụng thì ngừng. Đau kéo dài, sốt, phân có máu: đi khám.";
+    if (has(t,["caffeine","cafein","cafe","ca phe","tinh tao","chat kich thich"])) return "Bồ công anh không thuộc họ chè nên không có caffeine; gói này có thêm hoa nhài, cỏ ngọt cũng không có caffeine. "+n+" uống buổi chiều vẫn được, chỉ cần tách cuối trước "+(plan.locked ? "giờ ngủ 5 tiếng" : plan.cutoff)+" vì trà lợi tiểu.";
+    if (has(t,["co2","co","carbon","phat thai","thai","lca","vong doi","khi thai","moi truong","nha kinh"]) && has(t,["co2","carbon","thai","phat thai","lca","moi truong","nha kinh","khi thai","vong doi"])) return lcaSentence();
+    if (has(t,["vi nhua","nylon","nhua","nano","tui loc"])) return "Túi lọc nhựa có thể nhả khoảng 11,6 tỉ hạt vi nhựa vào một tách khi ngâm nước nóng (Hernandez và cs., 2019); túi polypropylene nhả nhiều gấp khoảng 9 lần túi giấy cellulose (Banaei và cs., 2024). "+n+" xem nhãn gói trà: nếu là túi giấy thì bỏ cùng bã vào rác hữu cơ, nếu là túi lưới nylon thì bỏ rác còn lại.";
+    if (has(t,["rac","phan loai","thung rac","vut","bo dau","bo di","tai che","phan huy","bao bi","xu ly"])) return "Với gói trà này:\na) Bã trà và túi lọc giấy: rác hữu cơ.\nb) Túi lưới nylon, túi tráng bạc, gói hút ẩm, màng co nilon: rác còn lại.\nc) Hộp giấy: rác tái chế, gấp dẹt.\nVới món rác khác, "+n+" vào tab Xanh, mục Phân loại rác bằng AI.";
+    if (has(t,["loai","dung loai","ten khoa hoc","taraxacum","lactuca","bo cong anh nao","rau bo coc","phan biet","viet nam","trung quoc"])) return "Có ba loài cùng được gọi là bồ công anh:\na) Taraxacum officinale, bồ công anh châu Âu: loài có chuyên luận của EMA.\nb) Lactuca indica, bồ công anh Việt Nam hay rau bồ cóc: khác chi.\nc) Taraxacum mongolicum: dùng nhiều ở Trung Quốc.\nGói của "+n+": "+(sp.known ? sp.sci+"." : "nhãn chưa ghi tên khoa học, nên mình áp mức thận trọng chung.")+" Bấm Kiểm tra nhãn ở trang Hôm nay để AI đọc lại nhãn.";
+    if (has(t,["nhan","doc nhan","kiem tra","quet","camera","chup"])) return "Ở trang Hôm nay, bấm \"Đọc nhãn gói trà bằng AI\". AI đọc loài, số gam mỗi túi, thành phần, đối tượng và cách pha trên nhãn, rồi đối chiếu với bộ 5 chuẩn. Gói thử nghiệm của nhóm có 5 điểm được chuẩn hoá lại, ví dụ nhãn ghi pha 350–500 ml còn chuẩn là 150–200 ml.";
+    if (has(t,["bao nhieu","may tui","lieu","uong nhieu","qua lieu","moi ngay","toi da","du chua"])) return "Mỗi túi gói này có "+gtxt(tea.gram)+". Chuẩn An Diệp: 1 túi pha 150–200 ml, tối đa "+cap+" túi mỗi ngày ("+gtxt(tea.gram*cap)+"), giữ tổng dưới 10 g, ngưỡng mà Bộ Y tế Canada yêu cầu cảnh báo người bệnh tim mạch, thận, tiểu đường. Hôm nay "+n+" đã uống "+done+" túi"+(plan.locked?".":", lịch gợi ý là "+plan.cups+" túi.");
+    if (has(t,["luc nao","khi nao","gio nao","thoi diem","buoi nao","hom nay","lich","may gio"])) return planSentence(plan);
+    if (has(t,["pha","ham","nhiet do","cach pha","ngon","nuoc soi","chuan"])) return "Cách pha chuẩn:\na) 1 túi với 150–200 ml nước vừa sôi. Có nhãn ghi 350–500 ml cho 1 túi: trà sẽ loãng, lại phải đun nhiều nước hơn.\nb) Đậy nắp, hãm 5 phút nếu thích nhạt, 7 phút vừa, 10 phút đậm.\nc) Mỗi túi pha một lần, uống trong ngày.\nBấm \"Pha một tách\", mình sẽ bấm giờ và thở cùng "+n+".";
+    if (has(t,["bao quan","han su dung","hsd","mo hop","am","moc","het han"])) return "Bảo quản nơi khô ráo, tránh nắng, đóng kín túi tráng bạc sau khi mở. Túi bị ẩm, có mùi lạ hoặc mốc thì bỏ đi. Xem hạn dùng in trên bao bì.";
+    var r = runOutDate(plan);
+    if (has(t,["mua","gia","dat hang","het tra","con bao nhieu","sap het","goi moi"])) return "Gói của "+n+" còn "+box.remaining+" túi"+(r?", đủ đến khoảng "+dLabel(r.date):"")+". Mình sẽ nhắc mua thêm trước 2 ngày. An Diệp dùng được với trà bồ công anh túi lọc của nhiều nhà sản xuất: khi đổi gói, bấm Kiểm tra nhãn để AI đọc lại và áp chuẩn mới.";
+    if (has(t,["thanh phan","bo cong anh","cong dung","tac dung","tot gi","loi ich","nghien cuu","co gi"])) return "Nói đúng mức bằng chứng về bồ công anh:\na) EMA công nhận cách dùng truyền thống: hỗ trợ khi đầy bụng, chậm tiêu nhẹ, ăn kém ngon, lợi tiểu nhẹ.\nb) Trên người mới có một nghiên cứu nhỏ, 17 người trong 1 ngày, thấy tăng số lần đi tiểu.\nc) Chống oxy hóa, kháng viêm, diệt tế bào ung thư mới thấy trong phòng thí nghiệm hoặc trên chuột.\nVì vậy mình xem đây là thức uống, không phải thuốc.";
+    if (has(t,["chao","hello","hi","alo","xin chao","hey"])) return "Chào "+n+"! Mình là An Diệp. Mình giúp bạn uống trà bồ công anh theo 5 chuẩn: đúng loài, đúng người, đúng liều, đúng lúc và đúng thùng rác.";
+    if (has(t,["cam on","thank","thanks","tks"])) return "Không có gì, "+n+". Chúc bạn một tách trà an yên!";
+    return "Mình chưa hiểu rõ câu này. "+n+" có thể hỏi về loài bồ công anh, mỗi ngày mấy túi, nên uống lúc nào, ai không nên uống, cách pha, dấu chân carbon hoặc cách bỏ rác.";
+  }
+
+  function rules(){
+    var p = profile, plan = buildPlan(p), log = todayLog(), r = runOutDate(plan), L = lcaCompute(lca), sp = SPECIES[tea.species] || SPECIES.unknown, cap = maxCups();
+    var G = {refresh:"uống thay nước ngọt, trà sữa", digest:"nhẹ bụng sau bữa ăn", appetite:"ăn ngon miệng hơn", heat:"giải nhiệt ngày nóng"};
+    return [
+      'Bạn là "An Diệp", trợ lý AI trong ứng dụng cùng tên (bản demo của một dự án sinh viên: "Sử dụng AI để chuẩn hoá việc uống trà"). Người dùng quét mã QR dán trên gói trà bồ công anh túi lọc để mở app. Nhiệm vụ: giúp mỗi tách trà đạt 5 chuẩn: đúng loài, đúng người, đúng liều, đúng lúc, đúng thùng rác. Bạn chỉ làm theo bộ chuẩn bên dưới, không tự nghĩ ra thông số.',
+      '',
+      'CÁCH TRẢ LỜI',
+      'a) Tiếng Việt, xưng "mình", gọi người dùng là "'+nameOf()+'". Giọng ấm áp, điềm tĩnh, rõ ràng.',
+      'b) Ngắn: 2–5 câu, tối đa khoảng 100 từ (phân tích số liệu có thể tới 140 từ). Không dùng markdown (không dấu **, không #, không gạch đầu dòng). Nếu cần liệt kê, viết a), b), c), mỗi ý một dòng.',
+      'c) Cá nhân hóa theo hồ sơ, gói trà, lịch hôm nay và số liệu bên dưới. Khi nêu thông số, nói ngắn gọn nguồn (EMA, Health Canada, nghiên cứu Clare 2009…).',
+      'd) Chủ đề: trà bồ công anh, cách pha, thói quen uống, sức khỏe thường ngày, thư giãn, sống xanh, phân loại rác, dấu chân carbon. Câu hỏi ngoài lề: trả lời một câu lịch sự rồi kéo về chủ đề trà.',
+      '',
+      'GÓI TRÀ ĐANG DÙNG',
+      'a) '+tea.name+', '+gtxt(tea.gram)+' mỗi túi, gói '+box.size+' túi. Thành phần trên nhãn: '+tea.ingredients.join(", ")+'.',
+      'b) Loài: '+(sp.known ? sp.name+' ('+sp.sci+')' : 'nhãn chỉ ghi "bồ công anh", không có tên khoa học, chưa rõ loài')+'. '+sp.note,
+      'c) Không có caffeine (bồ công anh, hoa nhài, cỏ ngọt đều không thuộc họ chè). Cỏ ngọt cũng thuộc họ Cúc như bồ công anh.',
+      'd) Trên thị trường có nhãn ghi "phù hợp mọi đối tượng, trẻ từ 2 tuổi" và "pha 1 túi với 350–500 ml": An Diệp không làm theo hai điểm này mà theo bộ chuẩn.',
+      '',
+      'BỘ 5 CHUẨN (bắt buộc)',
+      'a) Đúng loài: có ba loài cùng tên bồ công anh: Taraxacum officinale (bồ công anh châu Âu, loài có chuyên luận EMA; sách Đỗ Tất Lợi gọi là bồ công anh Trung Quốc), Lactuca indica (bồ công anh Việt Nam, rau bồ cóc, khác chi), Taraxacum mongolicum (dùng nhiều ở Trung Quốc). Nhãn không ghi tên khoa học thì áp mức thận trọng chung.',
+      'b) Đúng người: không lên lịch và khuyên hỏi bác sĩ với: mang thai, cho con bú (EMA không khuyên dùng); trẻ dưới 12 tuổi (EMA không khuyên dùng); dị ứng cây họ Cúc như cúc, vạn thọ, cỏ ngọt (EMA chống chỉ định); suy thận, suy tim, tiểu đường (EMA khuyên tránh lá bồ công anh vì nguy cơ tăng kali máu); bệnh gan, sỏi mật, tắc mật, viêm đường mật (EMA không khuyên dùng vì kích thích tiết mật); người được bác sĩ dặn hạn chế uống nước. Người đang dùng thuốc: hỏi bác sĩ trước; bồ công anh có thể cộng thêm tác dụng của thuốc lợi tiểu, thuốc tiểu đường, có lo ngại về thuốc chống đông và lithium (NCCIH, MSKCC); nếu bác sĩ đồng ý thì tối đa 1 túi/ngày, cách giờ thuốc 2 tiếng.',
+      'c) Đúng liều: 1 túi với 150–200 ml nước vừa sôi, đậy nắp, hãm 5 phút (nhạt), 7 phút (vừa), 10 phút (đậm). Căn cứ: EMA 2021 hướng dẫn 1–5 g trong 150 ml nước, 2–3 lần mỗi ngày. Tối đa '+cap+' túi mỗi ngày ('+gtxt(tea.gram*cap)+'), giữ tổng dưới 10 g: từ 10 g/ngày trở lên, Health Canada (2025) yêu cầu cảnh báo không dùng nếu có tiểu đường, bệnh huyết áp, thận, tim mạch hoặc đang dùng thuốc tim, thuốc lợi tiểu. Mỗi túi pha một lần. Nút "Pha trà, thư giãn" trong app bấm giờ và hướng dẫn thở hộp 4-4-4-4.',
+      'd) Đúng lúc: trà lợi tiểu (Clare và cs. 2009, 17 người: số lần đi tiểu tăng trong 5 giờ sau liều đầu), nên tách cuối trước giờ ngủ ít nhất 5 tiếng. Muốn ăn ngon miệng hơn thì uống trước bữa 30 phút (EMA 2021). Dạ dày nhạy cảm: uống sau ăn, pha nhạt. Uống đủ nước trong ngày.',
+      'e) Đúng thùng (Luật Bảo vệ môi trường 2020, Nghị định 45/2022): bã trà và túi lọc giấy là rác hữu cơ; túi lưới nylon, túi tráng bạc đựng trà, gói hút ẩm, màng co nilon là rác còn lại; hộp giấy là rác tái chế; pin là rác nguy hại thu gom riêng. Túi lọc nhựa có thể nhả 11,6 tỉ hạt vi nhựa vào một tách (Hernandez 2019); túi polypropylene nhả nhiều gấp khoảng 9 lần túi giấy cellulose (Banaei 2024).',
+      '',
+      'MỨC BẰNG CHỨNG VỀ BỒ CÔNG ANH (nói đúng mức)',
+      'a) EMA công nhận cách dùng truyền thống: hỗ trợ đầy bụng, chậm tiêu nhẹ, ăn kém ngon tạm thời, lợi tiểu nhẹ. Đây là dùng truyền thống, không phải đã chứng minh bằng thử nghiệm lâm sàng.',
+      'b) Trên người: một nghiên cứu thí điểm nhỏ về lợi tiểu (Clare 2009). Chống oxy hóa, kháng viêm, hạ đường huyết: phòng thí nghiệm, động vật.',
+      'c) Ung thư: dịch chiết rễ làm chết tế bào ung thư đại trực tràng trong đĩa nuôi cấy và làm chậm khối u ở chuột (Ovadje 2016); chưa có thử nghiệm trên người. Tin "diệt 98% tế bào ung thư trong 48 giờ" được PolitiFact (2021) đánh giá là phần lớn sai.',
+      'd) NCCIH (2024): chưa có bằng chứng thuyết phục cho việc dùng bồ công anh điều trị bất kỳ bệnh nào. Tác dụng phụ có thể gặp: ợ nóng, đau bụng, dị ứng.',
+      '',
+      'DẤU CHÂN CARBON MỘT TÁCH (mô hình minh họa của nhóm, theo lựa chọn hiện tại ở tab Xanh)',
+      L.stages.map(function(s,i){ return "abcde"[i]+') '+s.name+': '+num(s.v,1)+' g CO₂e'; }).join('\n'),
+      'Tổng: '+num(L.total,1)+' g CO₂e/tách. Lựa chọn: đun '+lca.water+' ml nước bằng '+(lca.heat==="gas"?"bếp gas":"ấm điện")+', mua trà: '+(lca.ship==="store"?"ở cửa hàng gần nhà":"đặt giao riêng 1 gói")+', bã trà: '+(lca.eol==="landfill"?"bỏ rác chung":"ủ phân")+'.',
+      'Giả định: điện lưới VN 0,681 kg CO₂e/kWh (2024); nước 28°C đun lên 100°C; ấm điện hiệu suất 80%, bếp gas 45%; xe máy giao hàng 46 g CO₂/km, 5 km mỗi lần. Ước tính minh họa, chưa kiểm định.',
+      '',
+      'QUY TẮC AN TOÀN (bắt buộc)',
+      'a) Không bao giờ nói trà chữa, trị, ngừa hay làm khỏi bệnh nào, kể cả "thải độc gan", "chữa ung thư".',
+      'b) Không khuyên ngưng, giảm hay đổi thuốc.',
+      'c) Dấu hiệu nguy hiểm (đau ngực, khó thở, ngất, nổi mẩn lan nhanh, sưng môi, tiểu ra máu, sốt cao, đau bụng dữ dội): khuyên gọi 115 hoặc đi khám ngay.',
+      'd) Căng thẳng thường ngày: có thể gợi ý pha trà và thở chậm. Nếu người dùng nói về ý định tự làm hại bản thân hoặc tuyệt vọng: trả lời ân cần, không bàn về trà, khuyên liên hệ ngay người thân, chuyên gia tâm lý, hoặc gọi 115 nếu không an toàn.',
+      'e) Không chẩn đoán bệnh. Không bịa số liệu hay tên nghiên cứu ngoài những gì có ở đây.',
+      '',
+      'HỒ SƠ NGƯỜI DÙNG' + (p.sample ? ' (hồ sơ mẫu, người dùng chưa nhập của mình; có thể gợi ý họ bấm vào ô tròn góc trên để nhập)' : ''),
+      'a) Tên gọi: '+nameOf(),
+      'b) Mục tiêu: '+((p.goals||[]).map(function(k){return G[k];}).join(", ") || "chưa chọn"),
+      'c) Số túi muốn uống mỗi ngày: '+p.cups+'; giờ đi ngủ: '+p.bed,
+      'd) Lưu ý sức khỏe: '+((p.flags||[]).map(function(k){return FLAGMAP[k] ? FLAGMAP[k].t.toLowerCase() : k;}).join(", ") || "không có"),
+      '',
+      'HÔM NAY ('+dLabel(new Date())+', bây giờ là '+nowHM()+')',
+      'a) Lịch gợi ý: '+planSentence(plan),
+      'b) Đã uống: '+log.length+' túi'+(log.length ? ' (lúc '+log.map(function(e){return e.t;}).join(", ")+')' : ''),
+      'c) Gói đang dùng còn '+box.remaining+' túi'+(r ? ', đủ đến khoảng '+dLabel(r.date) : '')
+    ].join("\n");
+  }
+
+  function clean(s){ return String(s||"").replace(/\*\*|__/g,"").replace(/^#+\s*/gm,"").replace(/^\s*[-•*]\s+/gm,"– ").trim(); }
+
+  var chat = { turns:[], busy:false, ctl:null, mode:"connecting", started:false };
+  function renderStatus(){
+    var el = $("#status"); el.dataset.mode = chat.mode;
+    el.textContent = chat.mode==="online" ? "AI trực tuyến" : chat.mode==="offline" ? (BUILD==="apk" ? "Ngoại tuyến" : "Chế độ cơ bản") : "Đang kết nối";
+    el.title = chat.mode==="offline" ? "An Diệp trả lời từ bộ chuẩn có sẵn trong app" : "";
+  }
+  function addMsg(role, text){
+    var m = document.createElement("div"); m.className = "msg "+role;
+    if (text === null) m.innerHTML = '<span class="dots" aria-label="An Diệp đang soạn"><i></i><i></i><i></i></span>';
+    else m.textContent = text;
+    $("#msgs").appendChild(m); var b=$("#msgs"); b.scrollTop=b.scrollHeight;
+    return m;
+  }
+  function setBubble(m, text, note){
+    m.textContent = text;
+    if (note){ var s=document.createElement("span"); s.className="note"; s.textContent=note; m.appendChild(s); }
+    var b = $("#msgs"); b.scrollTop = b.scrollHeight;
+  }
+  function botSay(text){ ensureGreeting(); addMsg("bot", text); chat.turns.push({role:"assistant", content:text}); }
+  function ensureGreeting(){
+    if (chat.started) return; chat.started = true;
+    var plan = buildPlan(profile);
+    addMsg("bot", "Chào "+nameOf()+"! Mình là An Diệp, trợ lý giúp bạn uống trà bồ công anh đúng chuẩn. "+
+      (plan.locked ? "Với lưu ý sức khỏe trong hồ sơ, mình chưa lên lịch uống cho bạn, nhưng vẫn sẵn sàng giải đáp." : "Mình đã lên lịch "+plan.cups+" tách cho hôm nay, tách cuối trước "+plan.cutoff+".")+
+      " Bạn muốn hỏi gì về liều, giờ uống, lưu ý sức khỏe hay cách bỏ rác?");
+  }
+  function setBusy(b){ chat.busy = b; var btn = $("#chatSend"); btn.textContent = b ? "Dừng" : "Gửi"; btn.classList.toggle("btn-pri", !b); btn.classList.toggle("btn-out", b); }
+
+  async function send(q){
+    q = (q||"").trim(); if (!q || chat.busy) return;
+    ensureGreeting();
+    addMsg("user", q); chat.turns.push({ role:"user", content:q });
+    var bubble = addMsg("bot", null); setBusy(true);
+    var answer = "", note = "";
+    var s = chat.mode==="offline" ? null : await samplePromise;
+    if (s && chat.mode!=="offline"){
+      chat.ctl = new AbortController();
+      try {
+        var input = [{ role:"user", content: rules() }].concat(chat.turns.slice(-12));
+        var res = await s(input, { modelTier:"quick", cache:false, signal: chat.ctl.signal,
+          onText: function(u){ bubble.textContent = clean(u.text); var b=$("#msgs"); b.scrollTop=b.scrollHeight; } });
+        answer = clean(res.text);
+        if (res.truncated) note = "Câu trả lời bị cắt ngắn.";
+      } catch(e){
+        var code = e && e.code;
+        if (code === "cancelled") answer = clean(e.text) || "Đã dừng.";
+        else if (["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed","session_expired"].indexOf(code) >= 0){
+          chat.mode = "offline"; renderStatus(); answer = offline(q); note = "An Diệp đang trả lời ở chế độ cơ bản.";
+        } else {
+          answer = offline(q);
+          note = code==="rate_limited" ? "AI đang bận, An Diệp trả lời bằng bộ chuẩn có sẵn." : "Kết nối AI gián đoạn, An Diệp trả lời bằng bộ chuẩn có sẵn.";
+        }
+      }
+    } else {
+      await wait(450 + Math.random()*350);
+      answer = offline(q);
+    }
+    setBubble(bubble, answer, note);
+    chat.turns.push({ role:"assistant", content:answer });
+    chat.ctl = null; setBusy(false);
+  }
+  $("#composer").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (chat.busy){ if (chat.ctl) chat.ctl.abort(); return; }
+    var i = $("#chatInput"); var v = i.value; i.value = ""; send(v);
+  });
+  function ask(q){ closeAll(); show("tro-ly"); send(q); }
+
+  /* ================= Sự kiện chung ================= */
+  document.addEventListener("click", function(e){
+    var t;
+    if ((t = e.target.closest("[data-ask]"))) { ask(t.dataset.ask); return; }
+    if ((t = e.target.closest("[data-go]"))) {
+      closeAll(); show(t.dataset.go);
+      var a = t.dataset.anchor; if (a) setTimeout(function(){ var el=document.getElementById(a); if (el) el.scrollIntoView({ behavior:"smooth", block:"start" }); }, 30);
+      return;
+    }
+    if ((t = e.target.closest(".tab"))) { show(t.dataset.view); return; }
+    if ((t = e.target.closest("[data-open-profile]"))) { openProfile(); return; }
+    if (e.target.closest("[data-label]")) { openLabel(); return; }
+    if (e.target.closest("[data-brew]")) { openBrew(); return; }
+    if (e.target.closest("#btnNewPack")) { box.remaining = box.size; save(); renderAll(); toast("Đã mở gói mới "+box.size+" túi. Nhớ kiểm tra nhãn nếu đổi loại trà."); return; }
+    if ((t = e.target.closest("[data-slot]"))) {
+      var s = t.dataset.slot;
+      if (t.getAttribute("aria-pressed")==="true") unlogSlot(s); else logCup(s);
+      renderAll(); return;
+    }
+    if ((t = e.target.closest("[data-item]"))) { var it = ITEMS[+t.dataset.item]; renderWasteResult(it, "Bạn chọn nhanh"); wasteAdd(it.b); renderChuan(); return; }
+  });
+  $("#btnProfile").addEventListener("click", openProfile);
+  $("#btnLabel").addEventListener("click", openLabel);
+  $("#btnTea").addEventListener("click", openLabel);
+  $("#btnQrSave").addEventListener("click", async function(){
+    var d = await downloadsPromise; if (!d) return;
+    try { await d.save({ filename:"ma-qr-an-diep.svg", data: QR_SVG }); toast("Đã lưu mã QR"); }
+    catch(e){ if (e && e.code !== "declined") toast("Chưa lưu được mã QR ở thiết bị này."); }
+  });
+
+  /* ================= Khởi động ================= */
+  $("#homeQs").innerHTML = QS.slice(0,5).map(function(q){ return '<button class="qrow" type="button" data-ask="'+esc(q)+'">'+esc(q)+'</button>'; }).join("");
+  $("#chatChips").innerHTML = QS.map(function(q){ return '<button class="prompt" type="button" data-ask="'+esc(q)+'">'+esc(q)+'</button>'; }).join("");
+  if (box.size !== tea.size) { box.size = tea.size; box.remaining = Math.min(box.remaining, box.size); }
+  renderStatus(); setVisionUI(); renderTeaSeg(); renderAll(); renderWasteStats(); ensureGreeting();
+  show(location.hash.slice(1) || "trang-chu", true);
+  drawBrew();
+})();
+</script>
